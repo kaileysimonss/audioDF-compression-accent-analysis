@@ -65,6 +65,33 @@ def index_openslr83(config: dict) -> pd.DataFrame:
 INDEX = {"globe": index_globe, "openslr83": index_openslr83}
 
 
+def add_common_voice(manifest: pd.DataFrame, config: dict, measure) -> pd.DataFrame:
+    """Add the raw Common Voice recording of every sampled GLOBE clip, as dataset common_voice.
+
+    Same speakers, sentences and accents as GLOBE, so any difference between the two comes from
+    GLOBE's processing. The speaker IDs differ only in their prefix.
+    """
+    raw = manifest[manifest["dataset"] == "globe"].copy()
+    for column in ("clip_id", "speaker_id"):
+        raw[column] = raw[column].str.replace("globe_", "common_voice_", n=1)
+    folder = Path(config["paths"]["raw"]) / "common_voice" / "clips"
+    raw["source_path"] = [str(folder / (Path(p).stem + ".mp3")) for p in raw["source_path"]]
+    raw["dataset"] = "common_voice"
+    with ThreadPoolExecutor(16) as pool:
+        raw["duration_s"] = list(pool.map(measure, raw["source_path"]))
+    if raw["duration_s"].isna().any():
+        raise ValueError(f"Unreadable Common Voice clips: {raw.loc[raw['duration_s'].isna(), 'clip_id'].tolist()[:5]}")
+    return pd.concat([manifest, raw], ignore_index=True)
+
+
+def drop_validation_copies(manifest: pd.DataFrame) -> pd.DataFrame:
+    """GLOBE and Common Voice hold the same people. Remove the validation speakers' other copy from the test set."""
+    person = manifest["speaker_id"].str.replace(r"^(globe|common_voice)_", "", regex=True)
+    copies = person.isin(set(person[manifest["split"] == "validation"])) & (manifest["split"] == "test")
+    print(f"dropped {copies.sum()} test clips that are other copies of validation speakers")
+    return manifest[~copies].reset_index(drop=True)
+
+
 def load_accent_map(path: Path = ACCENT_MAP) -> pd.DataFrame:
     table = pd.read_csv(path, dtype=str, keep_default_na=False)
     if table.duplicated(["dataset", "accent_raw"]).any():
@@ -141,8 +168,9 @@ def build(config: dict, clips: list[pd.DataFrame], accent_map: pd.DataFrame, mea
         with ThreadPoolExecutor(16) as pool:
             chosen = chosen.assign(duration_s=list(pool.map(measure, chosen["source_path"])))
         parts.append(sample_clips(chosen, config))
-    manifest = pd.concat(parts, ignore_index=True)
+    manifest = add_common_voice(pd.concat(parts, ignore_index=True), config, measure)
     manifest["split"] = assign_split(manifest, config["split"], config["seed"])
+    manifest = drop_validation_copies(manifest)
     if manifest["clip_id"].duplicated().any():
         raise ValueError("clip_id isn't unique.")
     if manifest.groupby("speaker_id")["split"].nunique().max() > 1:

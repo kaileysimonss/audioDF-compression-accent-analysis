@@ -14,7 +14,7 @@ sources:
   globe:                      # V3: not speech-enhanced, and keeps speakers' own accent labels
     repo: MushanW/GLOBE_V3
     revision: 0eb6d96fca5ef8fc01d0bb4dc1721d0c193f1e72
-  common_voice_tables:        # speaker ID of each GLOBE clip (Common Voice 21.0)
+  common_voice:               # raw MP3s, and the speaker ID of each GLOBE clip (Common Voice 21.0)
     repo: fsicoli/common_voice_21_0
     revision: 6516e5e8eef5f4dee99f431f502959ac78821909
 
@@ -26,7 +26,7 @@ sampling:
   min_duration_s: 2.0         # proposed: confirm with the team
 
 split:
-  validation_dataset: globe
+  validation_dataset: globe   # or common_voice: same speakers and clips, raw audio
   validation_accent: us_english
   validation_speaker_share: 0.20
 

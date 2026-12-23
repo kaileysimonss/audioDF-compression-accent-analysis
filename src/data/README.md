@@ -68,6 +68,15 @@ Sources: the [V2](https://huggingface.co/datasets/MushanW/GLOBE_V2) and [V3](htt
 
 **OpenSLR 83 is small:** Irish 3 speakers (all male), Midlands 5, Scottish 17, Northern 19, Welsh 19, Southern 57.
 
+## Raw Common Voice, next to GLOBE (this branch only)
+
+Adds a third dataset, `common_voice`: the raw MP3 of **exactly the clips sampled from GLOBE**. So either answer from the team works without a new sample:
+
+- **Keep GLOBE:** the raw copies show how much GLOBE's own processing changes the scores, on the same people and sentences.
+- **Use raw Common Voice instead:** set `split.validation_dataset: common_voice` before making the manifest. The validation speakers are the same people either way.
+
+GLOBE and Common Voice hold the same people, so the validation speakers' other copy is left out of the test set. The two are also **not independent datasets**: agreement between them isn't evidence for RQ4, which still needs OpenSLR 83. Scoring time roughly doubles.
+
 ## How `accent_map.csv` was filled in
 
 It lists every label in GLOBE V3 and OpenSLR 83. The extra `note` column says why a label was dropped or kept.
