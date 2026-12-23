@@ -92,6 +92,8 @@ These are small pilot numbers, not results. They show that V3's processing chang
 
 **A limitation to discuss.** With the threshold set so that 5% of the 60 US clips are flagged, `ssl` still caught 84% of the 150 benchmark fakes, but `aasist` caught only 27%. The study has no fake clips, so its results won't show this.
 
+**Cluster GPU:** a test job on `mit_normal_gpu` got an L40S (46 GB) with driver 595.112.07 and CUDA 13.2, which the current PyTorch and ONNX Runtime packages support on paper.
+
 **Not tested yet:** the cluster scripts, scoring on a GPU, the full download, and the full raw Common Voice download.
 
 ## Running it on MIT Engaging

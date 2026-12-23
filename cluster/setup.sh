@@ -7,6 +7,10 @@ module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
 conda run -n accentdf true 2>/dev/null || conda create -y -q -n accentdf -c conda-forge python=3.11 "ffmpeg>=6"
 conda activate accentdf
+# Ignore any other Python environment that was active in the shell this was started from
+unset VIRTUAL_ENV PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1
+[[ "$(command -v python)" == */accentdf/bin/python ]] || { echo "Wrong Python: $(command -v python)"; exit 1; }
 pip install -q -r requirements.txt
 pip uninstall -q -y onnxruntime 2>/dev/null || true   # the CPU build hides the GPU build
 pip install -q "onnxruntime-gpu[cuda,cudnn]"

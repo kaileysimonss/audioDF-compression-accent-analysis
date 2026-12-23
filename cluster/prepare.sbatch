@@ -12,6 +12,10 @@ set -eo pipefail   # no -u: conda's and module's own scripts use unset variables
 module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
 conda activate accentdf
+# Ignore any other Python environment that was active in the shell this was started from
+unset VIRTUAL_ENV PYTHONPATH PYTHONHOME
+export PYTHONNOUSERSITE=1
+[[ "$(command -v python)" == */accentdf/bin/python ]] || { echo "Wrong Python: $(command -v python)"; exit 1; }
 cd "$SLURM_SUBMIT_DIR"
 export PYTHONUNBUFFERED=1
 python -m src.data.download --workers 8
