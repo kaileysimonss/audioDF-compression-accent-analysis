@@ -47,6 +47,7 @@ The script should **refuse to overwrite** an existing manifest unless run with `
 | `split` | validation / test |
 | `source_path` | path to the raw file under `data/raw/` |
 | `duration_s` | clip length in seconds |
+| `gender` | as given by the dataset; may be empty |
 
 The manifest is the one file under `data/` that **is** tracked in git (there's an exception in `.gitignore`), so the whole team uses the same split.
 
@@ -79,11 +80,24 @@ GLOBE and Common Voice hold the same people, so the validation speakers' other c
 
 ## How `accent_map.csv` was filled in
 
-It lists every label in GLOBE V3 and OpenSLR 83. The extra `note` column says why a label was dropped or kept.
+It has one row for every accent label in GLOBE V3 and OpenSLR 83 (704 rows). A row is a label, not a speaker.
+
+| Column | Meaning |
+| --- | --- |
+| `dataset` | `globe` or `openslr83` |
+| `accent_raw` | the label exactly as the dataset gives it; for OpenSLR 83, the dialect in the zip name |
+| `accent` | the clean group, used for RQ1 and RQ2; **empty means dropped** |
+| `accent_shared` | the group used to compare the datasets in RQ4; empty if the other dataset doesn't have it |
+| `note` | why the label was kept or dropped; empty for a standard label kept as is |
+
+Two accent columns are needed because OpenSLR 83 splits England into Southern, Midlands and Northern, and GLOBE doesn't. `accent` keeps that detail, and `accent_shared` calls them all `england_english`.
+
+The rules, which drop 758 of the 12,513 GLOBE speakers who gave an accent:
 
 - Common Voice lets speakers pick from a fixed list, add their own words, or both. A speaker is kept if they picked **exactly one** accent from the list.
 - Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). Extra words naming another accent or first language, or a speech condition, drop the speaker.
 - Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 50 speakers (German is the largest).
+- One standard label, South Atlantic, is dropped because it has too few speakers.
 - Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
 
 ## Decisions to confirm

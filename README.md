@@ -47,6 +47,8 @@ results/       scores/ (one shared scores table), tables/, figures/
 
 ## How to run
 
+For how steps 1–3 were built, what was checked, and the cluster commands, see [PIPELINE.md](PIPELINE.md).
+
 Setup, once per person: `pip install -r requirements.txt`, then `pip install -e .` (so every script can `import src`), and install ffmpeg (`brew install ffmpeg` on macOS). Check the shared code with `pytest src/evaluation`.
 
 Run the stages in this order:
