@@ -9,7 +9,8 @@ soundfile
 librosa
 torch
 torchaudio
-transformers
+onnxruntime   # SSL detector; on a GPU use onnxruntime-gpu[cuda,cudnn] instead
+pyarrow       # GLOBE's files
 tqdm
 matplotlib
 pytest

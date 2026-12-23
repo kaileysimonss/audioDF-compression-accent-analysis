@@ -17,9 +17,14 @@ Fill in this table once the models are chosen, so anyone can get the same code a
 
 | Model | Code repository | Commit | Checkpoint file | Trained on | Expected input | Extra libraries |
 | --- | --- | --- | --- | --- | --- | --- |
-| `aasist` | _to fill_ | _to fill_ | _to fill_ | _to fill_ | 16 kHz mono | _to fill_ |
-| `ssl` | _to fill_ | _to fill_ | _to fill_ | _to fill_ | 16 kHz mono | _to fill_ |
+| `aasist` | [clovaai/aasist](https://github.com/clovaai/aasist) | `a04c9863` | `models/weights/AASIST.pth` from the repository (sha256 `51d2d9cf…`) | ASVspoof 2019 LA | 16 kHz mono, 64,600 samples | none |
+| `ssl` | [TakHemlata/SSL_Anti-spoofing](https://github.com/TakHemlata/SSL_Anti-spoofing) (XLS-R 300M + AASIST), run from the ONNX export in [SpeechAntiSpoofingBenchmarks/W2V2-AASIST](https://huggingface.co/SpeechAntiSpoofingBenchmarks/W2V2-AASIST) | `c35ebb46` (Hugging Face) | `w2v2-aasist.onnx`, the authors' LA checkpoint (sha256 `837169de…`) | ASVspoof 2019 LA, with RawBoost augmentation | 16 kHz mono, 64,600 samples | `onnxruntime` |
 
+`python -m src.inference.setup_models` downloads both at these versions and checks the files.
+
+- **Output order:** in both models, output 0 is fake and output 1 is real, so `score = output 0 − output 1`. Both authors' own scripts use output 1 as the "real" score.
+- **Why the ONNX export for `ssl`:** the original code needs `fairseq` with Python 3.7 and PyTorch 1.8. The export has the same network and weights without that. It's made by a third party (the Speech Anti-Spoofing Benchmarks project), so the paper should cite both.
+- **File names:** the per-model files are `model_aasist.py` and `model_ssl.py`, because a file called `ssl.py` can hide Python's built-in `ssl` module.
 - **AASIST:** the original authors released code and pretrained weights.
 - **SSL-based:** a common choice is a wav2vec 2.0 / XLS-R front end with an AASIST back end, which also has public code and weights. The team should pick one and record it above.
 

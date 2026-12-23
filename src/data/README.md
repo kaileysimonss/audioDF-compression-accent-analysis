@@ -52,6 +52,31 @@ The manifest is the one file under `data/` that **is** tracked in git (there's a
 
 `results/tables/data_speaker_counts.csv`: speakers and clips per dataset × accent × split. The study design asks for speaker counts by accent to be reported, and this is that table.
 
+## What we found in the data
+
+**GLOBE has three versions, and only V3 suits this study.**
+
+| | V1 / V2 | V3 (used here) |
+| --- | --- | --- |
+| Audio | enhanced with Adobe Podcast; V2 also upsampled to 44.1 kHz | not enhanced, 24 kHz, silence trimmed (0.4 s per clip on average, in 700 clips checked) |
+| Accent labels | missing ones filled in by a prediction model, without marking which | the speakers' own Common Voice labels; predictions are in a separate column, which we don't use |
+| Speaker ID | included | not included; looked up from the clip's file name in Common Voice 21.0's tables (found for all 723,532 clips) |
+
+Sources: the [V2](https://huggingface.co/datasets/MushanW/GLOBE_V2) and [V3](https://huggingface.co/datasets/MushanW/GLOBE_V3) dataset cards and the [GLOBE paper](https://arxiv.org/abs/2406.14875). V3's audio comes from Common Voice MP3s, so "original" is still audio that was compressed once.
+
+**OpenSLR 83 speaker numbers repeat across dialects.** File names look like `wef_12484_01482829612` (dialect and gender, speaker number, line number). There are only 32 different numbers but 120 speakers, so the speaker ID has to be the code **and** the number: `openslr83_wef_12484`.
+
+**OpenSLR 83 is small:** Irish 3 speakers (all male), Midlands 5, Scottish 17, Northern 19, Welsh 19, Southern 57.
+
+## How `accent_map.csv` was filled in
+
+It lists every label in GLOBE V3 and OpenSLR 83. The extra `note` column says why a label was dropped or kept.
+
+- Common Voice lets speakers pick from a fixed list, add their own words, or both. A speaker is kept if they picked **exactly one** accent from the list.
+- Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). Extra words naming another accent or first language, or a speech condition, drop the speaker.
+- Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 40 speakers.
+- Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
+
 ## Decisions to confirm
 
 - **Minimum clip length.** Very short clips give detectors little to work with. Something like 2 seconds is a reasonable starting point. If agreed, add it to `configs/config.yaml`.

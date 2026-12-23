@@ -1,0 +1,18 @@
+#!/bin/bash
+# One-time setup on MIT Engaging. Run from the repo root on a login node:
+#   bash cluster/setup.sh
+# Clone the repo into ~/orcd/scratch first: the audio goes under data/, and home is limited to 200 GB.
+set -euo pipefail
+module load miniforge
+eval "$(conda shell.bash hook)"
+conda env list | grep -q '^accentdf ' || conda create -y -q -n accentdf -c conda-forge python=3.11 "ffmpeg>=6"
+conda activate accentdf
+pip install -q -r requirements.txt
+pip uninstall -q -y onnxruntime 2>/dev/null || true   # the CPU build hides the GPU build
+pip install -q "onnxruntime-gpu[cuda,cudnn]"
+pip install -q -e .
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -E "libopus|pcm_mulaw"
+python -m pytest -q src
+python -m src.inference.setup_models
+pip freeze --exclude-editable > cluster/environment.txt
+echo "Setup done."
