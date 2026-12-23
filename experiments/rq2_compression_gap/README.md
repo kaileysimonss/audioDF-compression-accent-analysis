@@ -14,7 +14,7 @@ A positive `gap` means compression raised false flags for that accent more than 
 ## Inputs
 
 - `results/scores/` — the shared scores table
-- Per-model thresholds from `experiments/00_threshold_calibration/` (the same thresholds for every codec, set on original audio)
+- Per-model thresholds from `results/tables/thresholds.csv`, written by `experiments/00_threshold_calibration/` (the same thresholds for every codec, set on original audio)
 - `configs/config.yaml` — seed, bootstrap settings
 
 Use **test-split rows only**, as in RQ1. US English test speakers are the reference. The US English validation speakers are excluded.
@@ -22,6 +22,18 @@ Use **test-split rows only**, as in RQ1. US English test speakers are the refere
 ## Scripts
 
 ### `rq2_fpr_change_by_accent.py`
+
+Choose which models to run with the same option as threshold calibration:
+
+```
+python experiments/rq2_compression_gap/rq2_fpr_change_by_accent.py --model aasist
+python experiments/rq2_compression_gap/rq2_fpr_change_by_accent.py --model ssl
+python experiments/rq2_compression_gap/rq2_fpr_change_by_accent.py --model all    # default
+```
+
+- `--model all` (or leaving `--model` out) runs every model listed under `models` in `configs/config.yaml`. Any other value must be one of those names.
+- Each selected model needs a row in `results/tables/thresholds.csv`. If one is missing, stop with an error telling the user to run threshold calibration for that model first.
+- When run for one model, the script **replaces only that model's rows** in `results/tables/rq2_fpr_change_by_accent.csv` and keeps the other model's rows.
 
 1. Load the scores table and keep `split == test`.
 2. Mark clips as flagged with each model's threshold, the same way as RQ1, using the shared functions in `src/evaluation/`.
@@ -33,6 +45,8 @@ Use **test-split rows only**, as in RQ1. US English test speakers are the refere
    - **Bonferroni (stricter check):** `p × m`, capped at 1. A row is `significant_bonferroni` if this is below 0.05.
 
    Both control the chance of any false positive across the table. Holm always flags at least as many rows as Bonferroni, so use Holm for the main result and report Bonferroni as the stricter check. `statsmodels.stats.multitest.multipletests` (methods `holm` and `bonferroni`) does both.
+
+   **With `--model`:** always apply the corrections to the whole merged table (both models), not only the rows just computed. Otherwise `m` changes depending on which model was run last. Save the uncorrected `p_value` per row, then recompute `p_holm` and `p_bonferroni` over every row after merging. The corrected values are only final once both models are in the table.
 
 Use the shared functions in `src/evaluation/` for the bootstrap, p-value, Holm and Bonferroni corrections, so they match RQ1.
 
@@ -57,6 +71,8 @@ The reference accent's own rows have `gap_pp = 0` and leave the p-value columns 
 ### `rq2_plot.py`
 
 Reads the table above and plots `gap_pp` with CI bars by accent, one panel per model × codec. Add a zero line, since bars that cross zero show no clear difference from the reference accent.
+
+Also takes `--model aasist | ssl | all` (default `all`). With one model, it plots only that model's panels.
 
 **Output:** `results/figures/rq2_fpr_change_by_accent.png`
 

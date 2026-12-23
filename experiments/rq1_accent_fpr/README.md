@@ -5,7 +5,7 @@
 ## Inputs
 
 - `results/scores/` — the shared scores table (`clip_id, speaker_id, accent, dataset, split, codec, model, score`)
-- Per-model thresholds from `experiments/00_threshold_calibration/`
+- Per-model thresholds from `results/tables/thresholds.csv`, written by `experiments/00_threshold_calibration/`
 - `configs/config.yaml` — seed, bootstrap settings
 
 Use **test-split rows only**. The validation speakers were used to set the thresholds, so they must not be included here.
@@ -15,6 +15,18 @@ Use **test-split rows only**. The validation speakers were used to set the thres
 ### `rq1_fpr_by_accent.py`
 
 Computes FPR for every accent × model × codec × dataset.
+
+Choose which models to run with the same option as threshold calibration:
+
+```
+python experiments/rq1_accent_fpr/rq1_fpr_by_accent.py --model aasist
+python experiments/rq1_accent_fpr/rq1_fpr_by_accent.py --model ssl
+python experiments/rq1_accent_fpr/rq1_fpr_by_accent.py --model all    # default
+```
+
+- `--model all` (or leaving `--model` out) runs every model listed under `models` in `configs/config.yaml`. Any other value must be one of those names.
+- Each selected model needs a row in `results/tables/thresholds.csv`. If one is missing, stop with an error telling the user to run threshold calibration for that model first.
+- When run for one model, the script **replaces only that model's rows** in `results/tables/rq1_fpr_by_accent.csv` and keeps the other model's rows.
 
 1. Load the scores table and keep `split == test`.
 2. Mark each clip as flagged if its score is on the "fake" side of that model's threshold.
@@ -27,6 +39,8 @@ Computes FPR for every accent × model × codec × dataset.
    - **Bonferroni (stricter check):** `p × m`, capped at 1. A row is `significant_bonferroni` if this is below 0.05.
 
    Both control the chance of any false positive across the table. Holm always flags at least as many rows as Bonferroni, so use Holm for the main result and report Bonferroni as the stricter check. `statsmodels.stats.multitest.multipletests` (methods `holm` and `bonferroni`) does both.
+
+   **With `--model`:** always apply the corrections to the whole merged table (both models), not only the rows just computed. Otherwise `m` changes depending on which model was run last. Save the uncorrected `p_value` per row, then recompute `p_holm` and `p_bonferroni` over every row after merging. The corrected values are only final once both models are in the table.
 8. Include the number of speakers and clips in each row, so small groups are visible.
 
 **Output:** `results/tables/rq1_fpr_by_accent.csv`
@@ -55,6 +69,8 @@ The headline result for RQ1 is the `codec == original` rows. The compressed rows
 ### `rq1_plot.py`
 
 Reads the table above and plots FPR with CI bars by accent, one panel per model, using original audio. Add a reference line at the 5% target FPR.
+
+Also takes `--model aasist | ssl | all` (default `all`). With one model, it plots only that model's panels.
 
 **Output:** `results/figures/rq1_fpr_by_accent.png`
 
