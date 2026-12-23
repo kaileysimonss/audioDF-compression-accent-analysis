@@ -3,7 +3,7 @@
 #   bash cluster/setup.sh
 # Clone the repo into ~/orcd/scratch first: the audio goes under data/, and home is limited to 200 GB.
 set -euo pipefail
-module load miniforge
+module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
 conda env list | grep -q '^accentdf ' || conda create -y -q -n accentdf -c conda-forge python=3.11 "ffmpeg>=6"
 conda activate accentdf

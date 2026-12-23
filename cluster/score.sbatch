@@ -11,7 +11,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=%x_%j.log
 set -euo pipefail
-module load miniforge
+module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
 conda activate accentdf
 cd "$SLURM_SUBMIT_DIR"
