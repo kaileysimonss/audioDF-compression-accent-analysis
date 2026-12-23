@@ -57,4 +57,12 @@ Run the stages in this order:
 4. **Calibrate thresholds** (`experiments/00_threshold_calibration/`): one threshold per model at 5% FPR on original validation audio.
 5. **Run the RQ scripts** (`experiments/rq1_…` to `rq4_…`): these only read the scores table and thresholds. They don't re-run the detectors.
 
+**Who runs what:** steps 1–4 are run **once, by one person**, not by everyone. Their outputs are committed to git, so everyone else pulls them instead of re-running:
+
+- `data/interim/manifest.csv`: the clips and the validation split
+- `results/scores/scores.csv`: every score
+- `results/tables/thresholds.csv`: the thresholds
+
+Re-running these separately could give slightly different results (different ffmpeg versions, different hardware for the detectors), and then the RQs wouldn't be comparable. Only the person running steps 1–3 needs the audio files and model weights. `src/evaluation/` isn't run at all: it's shared code the scripts import, and it arrives with `git pull`. Steps 1–4 only need re-running if the team agrees to change something upstream, and then whoever re-runs them commits the new outputs and tells everyone.
+
 Conventions: all settings come from `configs/config.yaml`. Shared metrics (FPR, speaker bootstrap) live in `src/evaluation/`. Output files start with their RQ, e.g. `results/tables/rq2_fpr_change_by_accent.csv`.

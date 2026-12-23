@@ -2,6 +2,7 @@
 data/**
 !data/**/
 !data/**/.gitkeep
+!data/interim/manifest.csv
 
 # Model weights
 models/**

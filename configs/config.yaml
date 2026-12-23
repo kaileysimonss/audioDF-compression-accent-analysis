@@ -9,7 +9,7 @@ paths:
   tables: results/tables
   figures: results/figures
 
-seed: 42                      # placeholder: confirm with the team, then don't change
+seed: 42                      # fixed before any results; don't change
 
 sampling:
   max_clips_per_speaker: 5
