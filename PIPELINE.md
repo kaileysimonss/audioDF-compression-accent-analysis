@@ -113,10 +113,9 @@ Commit afterwards: `data/interim/manifest.csv`, `results/tables/data_speaker_cou
 
 - GLOBE V3 or raw Common Voice
 - Review of `accent_map.csv`
-- 2-second minimum clip length (`sampling.min_duration_s`)
-- Opus speech mode (`codecs.opus_12k.application`)
-- μ-law or A-law for G.711
 - First 4 seconds only, or several windows averaged
 - Smallest accent group to report
 
-Settle these before the manifest is made: the dataset, accent map and minimum length all change which clips are chosen.
+Settle the dataset and accent map before the manifest is made, because both change which clips are chosen.
+
+Going ahead as set in `configs/config.yaml` unless someone objects: 2-second minimum clip length, Opus speech mode, and μ-law for G.711.
