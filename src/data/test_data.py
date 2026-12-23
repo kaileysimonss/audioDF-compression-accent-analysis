@@ -31,13 +31,14 @@ def clips():
     return [pd.concat([globe, mixed], ignore_index=True), fake_clips("openslr83", {"s1": ("southern_english", 30)})]
 
 
-def build(clips, length=lambda path: 4.0):
-    return mm.build(copy.deepcopy(load_config()), clips, MAP, measure=length)
+def build(clips, length=lambda path: 4.0, raw=False):
+    config = copy.deepcopy(load_config())
+    config["include_common_voice"] = raw
+    return mm.build(config, clips, MAP, measure=length)
 
 
 def test_sampling_split_and_drops(clips):
     m = build(clips)
-    m = m[m["dataset"] != "common_voice"]
     assert set(m["speaker_id"]) == {*(f"globe_us{i}" for i in range(50)), "globe_one", "openslr83_s1"}
     assert m.groupby("speaker_id").size().loc[["globe_us0", "globe_one", "openslr83_s1"]].tolist() == [5, 1, 5]
     validation = m[m["split"] == "validation"]
@@ -47,8 +48,14 @@ def test_sampling_split_and_drops(clips):
     assert m["clip_id"].is_unique and list(m.columns) == mm.COLUMNS
 
 
+def test_common_voice_only_adds_rows(clips):
+    without, m = build(clips), build(clips, raw=True)
+    assert set(without["dataset"]) == {"globe", "openslr83"}
+    pd.testing.assert_frame_equal(without, m[m["dataset"] != "common_voice"].reset_index(drop=True))
+
+
 def test_common_voice_mirrors_globe_without_validation_speakers(clips):
-    m = build(clips)
+    m = build(clips, raw=True)
     globe, raw = m[(m["dataset"] == "globe") & (m["split"] == "test")], m[m["dataset"] == "common_voice"]
     assert set(raw["split"]) == {"test"} and len(raw)
     same = lambda d, prefix: set(zip(d["clip_id"].str.removeprefix(prefix), d["speaker_id"].str.removeprefix(prefix), d["accent"]))
@@ -57,6 +64,7 @@ def test_common_voice_mirrors_globe_without_validation_speakers(clips):
 
 def test_switching_the_validation_dataset_keeps_the_same_people(clips):
     config = copy.deepcopy(load_config())
+    config["include_common_voice"] = True
     people = {}
     for name in ("globe", "common_voice"):
         config["split"]["validation_dataset"] = name

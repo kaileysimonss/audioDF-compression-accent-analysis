@@ -18,6 +18,8 @@ sources:
     repo: fsicoli/common_voice_21_0
     revision: 6516e5e8eef5f4dee99f431f502959ac78821909
 
+include_common_voice: false   # true: also use the raw Common Voice copy of every sampled GLOBE clip
+
 seed: 42                      # fixed before any results; don't change
 
 sampling:
@@ -26,7 +28,7 @@ sampling:
   min_duration_s: 2.0         # proposed: confirm with the team
 
 split:
-  validation_dataset: globe   # or common_voice: same speakers and clips, raw audio
+  validation_dataset: globe   # or common_voice (needs include_common_voice: true): same speakers and clips, raw audio
   validation_accent: us_english
   validation_speaker_share: 0.20
 

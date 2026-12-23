@@ -5,7 +5,7 @@
 GLOBE V3 is about 165 GB, most of it clips the study can't use (no accent label) or won't sample.
 So its labels are read first, each speaker's candidate clips are drawn from them with the config
 seed, and only those clips are kept. The same clips are then taken from raw Common Voice
-(48 GB of archives, read once and not stored). OpenSLR 83 is downloaded whole (about 7 GB).
+if include_common_voice is on (48 GB of archives, read once and not stored). OpenSLR 83 is downloaded whole (about 7 GB).
 """
 
 from __future__ import annotations
@@ -196,7 +196,8 @@ def main() -> None:
         globe_labels(config, args.workers)   # Common Voice uses GLOBE's clip list too
     if args.dataset in ("globe", "all") and not args.labels_only:
         globe_audio(config, args.workers)
-    if args.dataset in ("common_voice", "all") and not args.labels_only:
+    wants_raw = args.dataset == "common_voice" or (args.dataset == "all" and config["include_common_voice"])
+    if wants_raw and not args.labels_only:
         common_voice_audio(config, args.workers)
     if args.dataset in ("openslr83", "all"):
         openslr83(config)

@@ -68,12 +68,12 @@ Sources: the [V2](https://huggingface.co/datasets/MushanW/GLOBE_V2) and [V3](htt
 
 **OpenSLR 83 is small:** Irish 3 speakers (all male), Midlands 5, Scottish 17, Northern 19, Welsh 19, Southern 57.
 
-## Raw Common Voice, next to GLOBE (this branch only)
+## Raw Common Voice, next to GLOBE (optional, off by default)
 
-Adds a third dataset, `common_voice`: the raw MP3 of **exactly the clips sampled from GLOBE**. So either answer from the team works without a new sample:
+With `include_common_voice: false`, the manifest has only GLOBE and OpenSLR 83. Set it to `true` before downloading and making the manifest to add a third dataset, `common_voice`: the raw MP3 of **exactly the clips sampled from GLOBE**. So either answer from the team works without a new sample:
 
 - **Keep GLOBE:** the raw copies show how much GLOBE's own processing changes the scores, on the same people and sentences.
-- **Use raw Common Voice instead:** set `split.validation_dataset: common_voice` before making the manifest. The validation speakers are the same people either way.
+- **Use raw Common Voice instead:** also set `split.validation_dataset: common_voice` before making the manifest. The validation speakers are the same people either way.
 
 GLOBE and Common Voice hold the same people, so the validation speakers' other copy is left out of the test set. The two are also **not independent datasets**: agreement between them isn't evidence for RQ4, which still needs OpenSLR 83. Scoring time roughly doubles.
 

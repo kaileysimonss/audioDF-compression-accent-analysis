@@ -168,9 +168,12 @@ def build(config: dict, clips: list[pd.DataFrame], accent_map: pd.DataFrame, mea
         with ThreadPoolExecutor(16) as pool:
             chosen = chosen.assign(duration_s=list(pool.map(measure, chosen["source_path"])))
         parts.append(sample_clips(chosen, config))
-    manifest = add_common_voice(pd.concat(parts, ignore_index=True), config, measure)
+    manifest = pd.concat(parts, ignore_index=True)
+    if config["include_common_voice"]:
+        manifest = add_common_voice(manifest, config, measure)
     manifest["split"] = assign_split(manifest, config["split"], config["seed"])
-    manifest = drop_validation_copies(manifest)
+    if config["include_common_voice"]:
+        manifest = drop_validation_copies(manifest)
     if manifest["clip_id"].duplicated().any():
         raise ValueError("clip_id isn't unique.")
     if manifest.groupby("speaker_id")["split"].nunique().max() > 1:
