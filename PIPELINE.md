@@ -113,9 +113,10 @@ Commit afterwards: `data/interim/manifest.csv`, `results/tables/data_speaker_cou
 
 - GLOBE V3 or raw Common Voice
 - Review of `accent_map.csv`
-- First 4 seconds only, or several windows averaged
+- Whether accent differences between GLOBE and OpenSLR 83 could be recording differences, and how to check (for example with English speakers from both)
+- Whether to add a small set of fake clips, to report how many each detector still catches
 - Smallest accent group to report
 
 Settle the dataset and accent map before the manifest is made, because both change which clips are chosen.
 
-Going ahead as set in `configs/config.yaml` unless someone objects: 2-second minimum clip length, Opus speech mode, and μ-law for G.711.
+Going ahead as set in `configs/config.yaml` unless someone objects: 2-second minimum clip length, Opus speech mode, μ-law for G.711, and scoring the first 4 seconds of each clip.
