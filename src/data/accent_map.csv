@@ -246,7 +246,7 @@ globe,"England English,Mancunion",england_english,england_english,kept: detail w
 globe,"England English,Midatlantic",,,dropped: mentions another accent or first language
 globe,"England English,Middle-class London English accent with a very slight west-country twang",england_english,england_english,kept: detail within the chosen accent
 globe,"England English,Midlands English",england_english,england_english,kept: detail within the chosen accent
-globe,"England English,My accent in particular is regional - specifically Shropshire - identified in other parts of the UK as a West Midlands accent.",,,dropped: mentions another accent or first language
+globe,"England English,My accent in particular is regional - specifically Shropshire - identified in other parts of the UK as a West Midlands accent.",england_english,england_english,kept: detail within the chosen accent
 globe,"England English,Nigerian English",,,dropped: mentions another accent or first language
 globe,"England English,North-Western English after 40 years in Surrey",england_english,england_english,kept: detail within the chosen accent
 globe,"England English,Northern",england_english,england_english,kept: detail within the chosen accent
@@ -329,7 +329,7 @@ globe,"I was born in England and have lived in Australia, Canada and France.",,,
 globe,"India and South Asia (India, Pakistan, Sri Lanka),Bangladeshi English",india_south_asia_english,,kept: detail within the chosen accent
 globe,"India and South Asia (India, Pakistan, Sri Lanka),Basic",india_south_asia_english,,kept: detail within the chosen accent
 globe,"India and South Asia (India, Pakistan, Sri Lanka),Bengali English",india_south_asia_english,,kept: detail within the chosen accent
-globe,"India and South Asia (India, Pakistan, Sri Lanka),I think mine accent is influenced by Indian Accent ,Yes Please.",,,dropped: mentions another accent or first language
+globe,"India and South Asia (India, Pakistan, Sri Lanka),I think mine accent is influenced by Indian Accent ,Yes Please.",india_south_asia_english,,kept: detail within the chosen accent
 globe,"India and South Asia (India, Pakistan, Sri Lanka),Indian English",india_south_asia_english,,kept: detail within the chosen accent
 globe,"India and South Asia (India, Pakistan, Sri Lanka),Indian with a tinge of an RP accent",,,dropped: mentions another accent or first language
 globe,"India and South Asia (India, Pakistan, Sri Lanka),International Indian Accent",india_south_asia_english,,kept: detail within the chosen accent
@@ -466,7 +466,7 @@ globe,"United States English,American Midwest",us_english,,kept: detail within t
 globe,"United States English,American Midwestern",us_english,,kept: detail within the chosen accent
 globe,"United States English,American english with austrian accent",,,dropped: mentions another accent or first language
 globe,"United States English,Appalachian English",us_english,,kept: detail within the chosen accent
-globe,"United States English,Asian-American English",,,dropped: mentions another accent or first language
+globe,"United States English,Asian-American English",us_english,,kept: detail within the chosen accent
 globe,"United States English,Australian English,England English,Canadian English,Hong Kong English,Greek-made,gaming-english",,,dropped: more than one accent chosen
 globe,"United States English,Australian English,England English,India and South Asia (India, Pakistan, Sri Lanka),New Zealand English,international,Slovak",,,dropped: more than one accent chosen
 globe,"United States English,Australian English,England English,Irish English",,,dropped: more than one accent chosen
@@ -493,7 +493,7 @@ globe,"United States English,Central American",,,dropped: mentions another accen
 globe,"United States English,Central New York accent",us_english,,kept: detail within the chosen accent
 globe,"United States English,Chicago",us_english,,kept: detail within the chosen accent
 globe,"United States English,Chicago/Midwestern",us_english,,kept: detail within the chosen accent
-globe,"United States English,Chicano English,""Valley Girl"" English",,,dropped: mentions another accent or first language
+globe,"United States English,Chicano English,""Valley Girl"" English",us_english,,kept: detail within the chosen accent
 globe,"United States English,Coastal Elite English",us_english,,kept: detail within the chosen accent
 globe,"United States English,Colombia",,,dropped: mentions another accent or first language
 globe,"United States English,Colorado",us_english,,kept: detail within the chosen accent
@@ -522,7 +522,7 @@ globe,"United States English,Foreign accent",,,dropped: mentions another accent 
 globe,"United States English,Foreigner English",,,dropped: mentions another accent or first language
 globe,"United States English,German Accent",,,dropped: mentions another accent or first language
 globe,"United States English,German,Russian",,,dropped: mentions another accent or first language
-globe,"United States English,Hmong-American",,,dropped: mentions another accent or first language
+globe,"United States English,Hmong-American",us_english,,kept: detail within the chosen accent
 globe,"United States English,Hong Kong English",,,dropped: more than one accent chosen
 globe,"United States English,Hong Kong English,Singaporean English",,,dropped: more than one accent chosen
 globe,"United States English,Hungarian English (English spoken by a Hungarian national)",,,dropped: mentions another accent or first language
@@ -533,7 +533,7 @@ globe,"United States English,Influenced by living in Maine and Ohio, but I activ
 globe,"United States English,Irish English",,,dropped: more than one accent chosen
 globe,"United States English,Israeli accent",,,dropped: mentions another accent or first language
 globe,"United States English,Italian",,,dropped: mentions another accent or first language
-globe,"United States English,Kentucky united states accent,southern usa",,,dropped: mentions another accent or first language
+globe,"United States English,Kentucky united states accent,southern usa",us_english,,kept: detail within the chosen accent
 globe,"United States English,Kenyan English",,,dropped: mentions another accent or first language
 globe,"United States English,Latin America",,,dropped: mentions another accent or first language
 globe,"United States English,Latvian",,,dropped: mentions another accent or first language
@@ -551,7 +551,7 @@ globe,"United States English,Midwest United States",us_english,,kept: detail wit
 globe,"United States English,Midwestern Rural",us_english,,kept: detail within the chosen accent
 globe,"United States English,Midwestern States (Michigan)",us_english,,kept: detail within the chosen accent
 globe,"United States English,Midwestern US English (United States)",us_english,,kept: detail within the chosen accent
-globe,"United States English,Midwestern USA",,,dropped: mentions another accent or first language
+globe,"United States English,Midwestern USA",us_english,,kept: detail within the chosen accent
 globe,"United States English,Midwestern,Chicago ,Gen Z",us_english,,kept: detail within the chosen accent
 globe,"United States English,Midwestern,Low,Demure",us_english,,kept: detail within the chosen accent
 globe,"United States English,Midwestern,Michigan",us_english,,kept: detail within the chosen accent
@@ -602,7 +602,7 @@ globe,"United States English,Speech impediment",,,dropped: mentions a speech or 
 globe,"United States English,Spoke Chinese when little,90% Pennsylvanian accent, 10% Chinese accent",,,dropped: mentions another accent or first language
 globe,"United States English,Swedish",,,dropped: mentions another accent or first language
 globe,"United States English,Texas",us_english,,kept: detail within the chosen accent
-globe,"United States English,Tinged with southern accent,Midwestern United States - Chicago",,,dropped: mentions another accent or first language
+globe,"United States English,Tinged with southern accent,Midwestern United States - Chicago",us_english,,kept: detail within the chosen accent
 globe,"United States English,Transatlantic English",,,dropped: mentions another accent or first language
 globe,"United States English,Transfemale - US English,Transgender Woman - US English",us_english,,kept: detail within the chosen accent
 globe,"United States English,US midwestern",us_english,,kept: detail within the chosen accent
@@ -647,7 +647,7 @@ globe,"Welsh English,south east wales",welsh_english,welsh_english,kept: detail 
 globe,West African,,,"dropped: own words only, no Common Voice accent chosen"
 globe,West Coast American English,,,"dropped: own words only, no Common Voice accent chosen"
 globe,West Indian,,,"dropped: own words only, no Common Voice accent chosen"
-globe,"West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad),Patois",,,dropped: mentions another accent or first language
+globe,"West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad),Patois",west_indies_bermuda_english,,kept: detail within the chosen accent
 globe,Western Europe,,,"dropped: own words only, no Common Voice accent chosen"
 globe,Wise Canadian English,,,"dropped: own words only, no Common Voice accent chosen"
 globe,With heavy Cantonese accent,,,"dropped: own words only, no Common Voice accent chosen"

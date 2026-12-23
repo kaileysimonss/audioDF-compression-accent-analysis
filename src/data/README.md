@@ -92,10 +92,10 @@ It has one row for every accent label in GLOBE V3 and OpenSLR 83 (704 rows). A r
 
 Two accent columns are needed because OpenSLR 83 splits England into Southern, Midlands and Northern, and GLOBE doesn't. `accent` keeps that detail, and `accent_shared` calls them all `england_english`.
 
-The rules, which drop 758 of the 12,513 GLOBE speakers who gave an accent:
+The rules, which drop 749 of the 12,513 GLOBE speakers who gave an accent:
 
 - Common Voice lets speakers pick from a fixed list, add their own words, or both. A speaker is kept if they picked **exactly one** accent from the list.
-- Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). Extra words naming another accent or first language, or a speech condition, drop the speaker.
+- Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). So are local languages and communities of that country or region ("Filipino,Bisaya", "United States English,Chicano English"). Extra words naming an accent or first language from somewhere else, or a speech condition, drop the speaker.
 - Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 50 speakers (German is the largest).
 - One standard label, South Atlantic, is dropped because it has too few speakers.
 - Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
