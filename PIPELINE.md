@@ -2,7 +2,7 @@
 
 A guide to what was built for data preparation, codecs and inference, why, and what has been checked. The README in each `src/` folder is the original spec; this page describes the code that follows it.
 
-**Status, Dec 23:** the code is written and tested on small samples. The full run on the cluster hasn't happened yet, so `manifest.csv`, `data_speaker_counts.csv` and `scores.csv` don't exist yet. `accent_map.csv` still needs review.
+**Status, Dec 23:** the code is written and tested on small samples. The full run on the cluster hasn't happened yet, so `manifest.csv`, `data_speaker_counts.csv` and `scores.csv` don't exist yet.
 
 ## Overview
 
@@ -111,14 +111,18 @@ Each job writes a log in the repo folder (`accent_prepare_<job>.log`, `accent_sc
 
 Commit afterwards: `data/interim/manifest.csv`, `results/tables/data_speaker_counts.csv`, `results/scores/scores.csv`, and `cluster/environment.txt` (the exact package versions).
 
-## Still to be decided by the team
+## Decisions
 
-- GLOBE V3 or raw Common Voice
-- Review of `accent_map.csv`
-- Whether accent differences between GLOBE and OpenSLR 83 could be recording differences, and how to check (for example with English speakers from both)
-- Whether to add a small set of fake clips, to report how many each detector still catches
-- Smallest accent group to report
+Confirmed by Kailey, Dec 23:
 
-Settle the dataset and accent map before the manifest is made, because both change which clips are chosen.
+- Use GLOBE V3.
+- Leave out speakers who only typed their own accent or picked several. Chicano, Asian-American and Hmong-American English count as US English.
+- Keep GLOBE and OpenSLR 83 results separate and compare them; don't combine them. Every row in the manifest and `scores.csv` has a `dataset` column, so always group by `dataset` as well as `accent`. Some accent names, such as `irish_english`, appear in both.
+- No fake clips for now. They could be added later without redoing anything.
 
-Going ahead as set in `configs/config.yaml` unless someone objects: 2-second minimum clip length, Opus speech mode, μ-law for G.711, and scoring the first 4 seconds of each clip.
+Set in `configs/config.yaml`, no objections raised: 2-second minimum clip length, Opus speech mode, μ-law for G.711, and scoring the first 4 seconds of each clip.
+
+Still open:
+
+- The smallest accent group to report (OpenSLR 83 has only 3 Irish and 5 Midlands speakers).
+- The RQ2 reference accent for OpenSLR 83, which has no US English. Keeping the datasets separate points to a reference from within OpenSLR 83, such as Southern England English (option 1 in the RQ2 README).
