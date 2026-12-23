@@ -264,7 +264,7 @@ globe,"England English,South London and Essex",england_english,england_english,k
 globe,"England English,Souther English, long-term resident in Scotland",,,dropped: mentions another accent or first language
 globe,"England English,Southern England",england_english,england_english,kept: detail within the chosen accent
 globe,"England English,Southern England English",england_english,england_english,kept: detail within the chosen accent
-globe,"England English,Southern England English with a subtle hint of Irish English.",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Southern England English with a subtle hint of Irish English.",,,dropped: mentions another accent or first language
 globe,"England English,Spanglish",,,dropped: mentions another accent or first language
 globe,"England English,Standard English",england_english,england_english,kept: detail within the chosen accent
 globe,"England English,Suburban London",england_english,england_english,kept: detail within the chosen accent
@@ -489,7 +489,7 @@ globe,"United States English,Californian Accent",us_english,,kept: detail within
 globe,"United States English,Canadian English,Indo-Canadian English",,,dropped: more than one accent chosen
 globe,"United States English,Canadian English,international",,,dropped: more than one accent chosen
 globe,"United States English,Canadian English,slight Brooklyn Accent",,,dropped: more than one accent chosen
-globe,"United States English,Central American",us_english,,kept: detail within the chosen accent
+globe,"United States English,Central American",,,dropped: mentions another accent or first language
 globe,"United States English,Central New York accent",us_english,,kept: detail within the chosen accent
 globe,"United States English,Chicago",us_english,,kept: detail within the chosen accent
 globe,"United States English,Chicago/Midwestern",us_english,,kept: detail within the chosen accent
@@ -581,7 +581,7 @@ globe,"United States English,Scandinavian",,,dropped: mentions another accent or
 globe,"United States English,Silicon Valley Native",us_english,,kept: detail within the chosen accent
 globe,"United States English,Singaporean English",,,dropped: more than one accent chosen
 globe,"United States English,Slavic",,,dropped: mentions another accent or first language
-globe,"United States English,Slight English Ring",us_english,,kept: detail within the chosen accent
+globe,"United States English,Slight English Ring",,,dropped: mentions another accent or first language
 globe,"United States English,Slight Latino accent, immigrant",,,dropped: mentions another accent or first language
 globe,"United States English,Slight lisp",,,dropped: mentions a speech or recording condition
 globe,"United States English,Slovenian",,,dropped: mentions another accent or first language

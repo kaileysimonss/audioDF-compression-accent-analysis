@@ -2,10 +2,10 @@
 # One-time setup on MIT Engaging. Run from the repo root on a login node:
 #   bash cluster/setup.sh
 # Clone the repo into ~/orcd/scratch first: the audio goes under data/, and home is limited to 200 GB.
-set -euo pipefail
+set -eo pipefail   # no -u: conda's and module's own scripts use unset variables
 module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
-conda env list | grep -q '^accentdf ' || conda create -y -q -n accentdf -c conda-forge python=3.11 "ffmpeg>=6"
+conda run -n accentdf true 2>/dev/null || conda create -y -q -n accentdf -c conda-forge python=3.11 "ffmpeg>=6"
 conda activate accentdf
 pip install -q -r requirements.txt
 pip uninstall -q -y onnxruntime 2>/dev/null || true   # the CPU build hides the GPU build

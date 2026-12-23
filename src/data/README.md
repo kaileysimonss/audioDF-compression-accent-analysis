@@ -83,7 +83,7 @@ It lists every label in GLOBE V3 and OpenSLR 83. The extra `note` column says wh
 
 - Common Voice lets speakers pick from a fixed list, add their own words, or both. A speaker is kept if they picked **exactly one** accent from the list.
 - Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). Extra words naming another accent or first language, or a speech condition, drop the speaker.
-- Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 40 speakers.
+- Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 50 speakers (German is the largest).
 - Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
 
 ## Decisions to confirm

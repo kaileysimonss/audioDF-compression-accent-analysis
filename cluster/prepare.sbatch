@@ -8,7 +8,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=06:00:00
 #SBATCH --output=%x_%j.log
-set -euo pipefail
+set -eo pipefail   # no -u: conda's and module's own scripts use unset variables
 module load miniforge/26.7.2-0
 eval "$(conda shell.bash hook)"
 conda activate accentdf
