@@ -1,0 +1,20 @@
+# Audio data: keep folder structure, not contents
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Model weights
+models/**
+!models/**/
+!models/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

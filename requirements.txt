@@ -1,0 +1,14 @@
+# Unpinned to start: pin versions once the AASIST and SSL detector code is chosen.
+# System dependency: ffmpeg (for Opus and G.711), e.g. `brew install ffmpeg`.
+numpy
+pandas
+scipy
+statsmodels
+pyyaml
+soundfile
+librosa
+torch
+torchaudio
+transformers
+tqdm
+matplotlib

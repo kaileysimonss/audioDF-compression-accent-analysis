@@ -1,0 +1,41 @@
+# Shared settings for every stage. Change values here, not in scripts.
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  models: models
+  scores: results/scores
+  tables: results/tables
+  figures: results/figures
+
+seed: 42                      # placeholder: confirm with the team, then don't change
+
+sampling:
+  max_clips_per_speaker: 5
+
+split:
+  validation_dataset: globe
+  validation_accent: us_english
+  validation_speaker_share: 0.20
+
+codecs:
+  original: {}
+  opus_12k:
+    codec: libopus
+    bitrate: 12k
+  g711:
+    codec: pcm_mulaw          # placeholder: mu-law vs a-law, confirm with the team
+    sample_rate: 8000
+
+models:
+  - aasist
+  - ssl
+
+threshold:
+  target_fpr: 0.05            # set on original audio only
+
+bootstrap:
+  unit: speaker
+  n_samples: 1000             # placeholder: confirm with the team
+  ci: 0.95

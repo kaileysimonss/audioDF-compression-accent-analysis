@@ -33,3 +33,28 @@ Weight speakers equally and bootstrap speakers for 95% confidence intervals.
 **Dec 28:** Target for preliminary results. If needed, Kailey and Rashmi will step in to complete the implementation given the tight timeline.
 
 **Dec 29:** Submit the 250-word abstract.
+
+## Repo structure
+
+```
+configs/       shared settings (paths, codecs, target FPR, seed, bootstrap)
+data/          raw/ downloads, interim/ sampled clips + split manifest, processed/ original, opus_12k, g711 (not tracked in git)
+models/        pretrained AASIST and SSL detector weights (not tracked in git)
+src/           shared code: data/, codecs/, inference/, evaluation/
+experiments/   00_threshold_calibration/ and one folder per research question (rq1–rq4)
+results/       scores/ (one shared scores table), tables/, figures/
+```
+
+## How to run
+
+Setup: `pip install -r requirements.txt` and install ffmpeg (`brew install ffmpeg` on macOS).
+
+Run the stages in this order:
+
+1. **Prepare data** (`src/data/`): download, sample up to 5 clips per speaker, and make the 20% validation split. Run it once and keep the saved manifest in `data/interim/`. Don't regenerate it, or validation speakers can leak into the test set.
+2. **Apply codecs** (`src/codecs/`): write original, Opus 12 kbps and G.711 versions to `data/processed/`.
+3. **Run inference** (`src/inference/`): score every clip × codec × model once, into a single table in `results/scores/` with columns `clip_id, speaker_id, accent, dataset, split, codec, model, score`.
+4. **Calibrate thresholds** (`experiments/00_threshold_calibration/`): one threshold per model at 5% FPR on original validation audio.
+5. **Run the RQ scripts** (`experiments/rq1_…` to `rq4_…`): these only read the scores table and thresholds. They don't re-run the detectors.
+
+Conventions: all settings come from `configs/config.yaml`. Shared metrics (FPR, speaker bootstrap) live in `src/evaluation/`. Output files start with their RQ, e.g. `results/tables/rq2_fpr_change_by_accent.csv`.
