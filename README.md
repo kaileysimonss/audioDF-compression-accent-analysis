@@ -47,7 +47,7 @@ results/       scores/ (one shared scores table), tables/, figures/
 
 ## How to run
 
-Setup: `pip install -r requirements.txt` and install ffmpeg (`brew install ffmpeg` on macOS).
+Setup, once per person: `pip install -r requirements.txt`, then `pip install -e .` (so every script can `import src`), and install ffmpeg (`brew install ffmpeg` on macOS). Check the shared code with `pytest src/evaluation`.
 
 Run the stages in this order:
 

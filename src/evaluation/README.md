@@ -1,5 +1,7 @@
 # Evaluation (shared functions)
 
+**Status: implemented and tested.** Run the tests from the repo root with `pytest src/evaluation`. Import with `from src.evaluation import ...` after the one-time `pip install -e .` (see the main README).
+
 Shared code used by threshold calibration and every RQ script. Nothing here is run on its own. Its job is to make sure **every script calculates things the same way**: one definition of "flagged", of speaker-weighted FPR, of the bootstrap, and of p-values and corrections.
 
 **Rule:** if two scripts need the same calculation, it lives here. RQ scripts should only load data, call these functions, build their table and save it.
@@ -23,12 +25,12 @@ The names below are a suggested layout. What matters is that each calculation ex
 | `load_config(path="configs/config.yaml") -> dict` | Reads the config. |
 | `select_models(arg: str, config) -> list[str]` | Turns the `--model` option into a list: `"all"` gives `config["models"]`; any other value must be in that list, otherwise raise an error naming the valid options. Every script uses this. |
 
-### `io.py`
+### `data_io.py`
 
 | Function | Does |
 | --- | --- |
-| `load_scores(models, codecs=None, split=None) -> DataFrame` | Reads `results/scores/scores.csv`, keeping only the requested models, codecs and split. Raises an error if a requested model or codec has no rows. |
-| `load_thresholds(models) -> dict[str, float]` | Reads `results/tables/thresholds.csv`. Raises an error naming any model without a threshold, telling the user to run calibration for it. |
+| `load_scores(models, codecs=None, split=None, path=None) -> DataFrame` | Reads `results/scores/scores.csv`, keeping only the requested models, codecs and split. Raises an error if a requested model or codec has no rows. |
+| `load_thresholds(models, path=None) -> dict[str, float]` | Reads `results/tables/thresholds.csv`. Raises an error naming any model without a threshold, telling the user to run calibration for it. |
 | `replace_rows(path, new_rows, key: dict) -> DataFrame` | Reads the table at `path` if it exists, removes the rows matching `key` (for example `{"model": ["ssl"]}`), adds `new_rows`, sorts and saves. Returns the merged table. This is how `--model` and `--codec` runs update only their own rows. |
 
 ### `fpr.py`
@@ -42,7 +44,7 @@ The names below are a suggested layout. What matters is that each calculation ex
 | `speaker_changes(df, codec) -> Series` | One value per `speaker_id`: `rate(codec) − rate(original)`, from flagged clips. Raises an error if a speaker is missing either version. |
 | `fpr_change(df, codec) -> float` | `speaker_changes(df, codec).mean()`: the FPR change after compression for a group. **RQ2's `change_pp` and RQ4's comparisons both use this function**, so the two RQs can't define "change" differently. |
 
-**Threshold definition** (the precise version of what `experiments/00_threshold_calibration/` describes): give each clip the weight `1 / (number of speakers × that speaker's clip count)`, so the weights sum to 1 and each speaker's clips together weigh the same. The speaker-weighted FPR at a cutoff `t` is then the total weight of clips with `score >= t`. The threshold is the **smallest observed score `t` whose speaker-weighted FPR is at most `target_fpr`**. This keeps the validation FPR at or just under 5%, never over. Handle ties by treating clips with equal scores as one group. Compare against the target with a small tolerance (for example `fpr <= target_fpr + 1e-9`), because summed weights like 20 × 1/20 don't always come out exactly equal to 0.05 in floating point.
+**Threshold definition** (the precise version of what `experiments/00_threshold_calibration/` describes): give each clip the weight `1 / (number of speakers × that speaker's clip count)`, so the weights sum to 1 and each speaker's clips together weigh the same. The speaker-weighted FPR at a cutoff `t` is then the total weight of clips with `score >= t`. The threshold is the **smallest observed score `t` whose speaker-weighted FPR is at most `target_fpr`**. This keeps the validation FPR at or just under 5%, never over. Handle ties by treating clips with equal scores as one group. Compare against the target with a small tolerance (for example `fpr <= target_fpr + 1e-9`), because summed weights like 20 × 1/20 don't always come out exactly equal to 0.05 in floating point. If even the single highest score is above the target on its own (possible with very few validation speakers), the function returns a value just above the highest score, so nothing is flagged, and prints a warning.
 
 ### `bootstrap.py`
 
@@ -86,5 +88,4 @@ These functions decide every number in the paper, so check them on toy data wher
 
 ## Decisions to confirm
 
-- **Importing this code.** The experiment scripts live in `experiments/`, so `from src.evaluation import ...` won't work out of the box. The simplest fix is to add empty `__init__.py` files to `src/` and `src/evaluation/` plus a minimal `pyproject.toml`, then run `pip install -e .` once. That makes `src` importable from any script. Agree on this before the first script is written.
 - **Minimum group size.** When the team agrees the minimum speakers per accent, add it to `configs/config.yaml` and a helper here, so RQ1–RQ4 drop or mark the same groups.

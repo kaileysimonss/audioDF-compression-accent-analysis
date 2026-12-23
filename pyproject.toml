@@ -1,0 +1,13 @@
+# Makes `src` importable from any script (e.g. experiments/), after one-time setup:
+#   pip install -e .
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiodf-accent-analysis"
+version = "0.1.0"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

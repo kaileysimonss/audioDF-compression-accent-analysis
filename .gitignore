@@ -10,6 +10,7 @@ models/**
 !models/**/.gitkeep
 
 # Python
+*.egg-info/
 __pycache__/
 *.py[cod]
 .venv/

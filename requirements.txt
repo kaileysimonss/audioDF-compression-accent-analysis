@@ -12,3 +12,4 @@ torchaudio
 transformers
 tqdm
 matplotlib
+pytest
