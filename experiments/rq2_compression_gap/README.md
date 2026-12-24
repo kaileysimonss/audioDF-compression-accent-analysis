@@ -40,15 +40,11 @@ python experiments/rq2_compression_gap/rq2_fpr_change_by_accent.py --model all  
 3. For each accent × model × codec (`opus_12k`, `g711`), compute the speaker-weighted FPR on the original and compressed audio, then `change` and `gap`.
 4. **95% CI (paired bootstrap):** every speaker appears in both the original and compressed versions, so resample speakers once per bootstrap round. Compute both FPRs on that same resample. Resample the accent group and the reference group separately, since they are different speakers. Compute `change` and `gap` in each round, and take the 2.5th and 97.5th percentiles.
 5. **p-value:** from the same bootstrap draws of `gap`, take the two-sided bootstrap p-value: `p = 2 × min(share of draws ≤ 0, share of draws ≥ 0)`, capped at 1. With 1,000 draws, the smallest p-value you can get is about 0.002, so report very small values as "< 0.002" rather than 0.
-6. **Correct for multiple comparisons:** apply both corrections across all non-reference rows of the table (every accent × model × codec × dataset), using the number of those rows as `m`.
-   - **Holm (primary):** sort the p-values from smallest to largest, multiply the k-th smallest by `(m − k + 1)`, make the results non-decreasing, and cap them at 1. A row is `significant_holm` if this is below 0.05.
-   - **Bonferroni (stricter check):** `p × m`, capped at 1. A row is `significant_bonferroni` if this is below 0.05.
+6. **Correct for multiple comparisons:** apply a Holm correction across all non-reference rows of the table (every accent × model × codec × dataset), using the number of those rows as `m`. Sort the p-values from smallest to largest, multiply the k-th smallest by `(m − k + 1)`, make the results non-decreasing, and cap them at 1. A row is `significant_holm` if this is below 0.05. `statsmodels.stats.multitest.multipletests` with `method="holm"` does this, and `add_corrections` in `src/evaluation/` wraps it.
 
-   Both control the chance of any false positive across the table. Holm always flags at least as many rows as Bonferroni, so use Holm for the main result and report Bonferroni as the stricter check. `statsmodels.stats.multitest.multipletests` (methods `holm` and `bonferroni`) does both.
+   **With `--model`:** always apply the Holm correction to the whole merged table (both models), not only the rows just computed. Otherwise `m` changes depending on which model was run last. Save the uncorrected `p_value` per row, then recompute `p_holm` over every row after merging. The Holm values are only final once both models are in the table.
 
-   **With `--model`:** always apply the corrections to the whole merged table (both models), not only the rows just computed. Otherwise `m` changes depending on which model was run last. Save the uncorrected `p_value` per row, then recompute `p_holm` and `p_bonferroni` over every row after merging. The corrected values are only final once both models are in the table.
-
-Use the shared functions in `src/evaluation/` for the bootstrap, p-value, Holm and Bonferroni corrections, so they match RQ1.
+Use the shared functions in `src/evaluation/` for the bootstrap, p-value and Holm correction, so they match RQ1.
 
 **Output:** `results/tables/rq2_fpr_change_by_accent.csv`
 
@@ -61,10 +57,8 @@ Use the shared functions in `src/evaluation/` for the bootstrap, p-value, Holm a
 | `gap_pp`, `gap_ci_low`, `gap_ci_high` | change relative to the reference accent, and its 95% CI |
 | `reference_accent` | which accent the gap is measured against |
 | `p_value` | two-sided bootstrap p-value for `gap_pp` (uncorrected) |
-| `p_holm` | Holm-corrected p-value (primary) |
+| `p_holm` | Holm-corrected p-value |
 | `significant_holm` | `True` if `p_holm < 0.05` |
-| `p_bonferroni` | Bonferroni-corrected p-value (stricter check) |
-| `significant_bonferroni` | `True` if `p_bonferroni < 0.05` |
 
 The reference accent's own rows have `gap_pp = 0` and leave the p-value columns empty.
 
@@ -81,5 +75,5 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 - **OpenSLR 83 has no US English.** Decided: its reference is Southern England English (`reporting.reference_accent` in `configs/config.yaml`). This keeps the comparison within one dataset, but the reference differs from GLOBE's, which the `reference_accent` column shows.
 - **Thresholds stay fixed.** Do not recalibrate the threshold on compressed audio. The question is what happens to a detector set up for clean audio when it gets compressed audio.
 - **Minimum group size.** Use the same rule as RQ1.
-- **Multiple comparisons.** The table tests many accent × model × codec × dataset combinations, so a few uncorrected p-values will fall below 0.05 by chance. That's why the significance columns use corrected p-values: Holm as the main result, Bonferroni as a stricter check. The CIs are not corrected, so a CI can exclude 0 while `significant_holm` is `False`. A row that is significant under Bonferroni is significant under Holm too, but not the other way round. When writing up, lead with patterns that repeat across both models and both codecs rather than single significant rows.
+- **Multiple comparisons.** The table tests many accent × model × codec × dataset combinations, so a few uncorrected p-values will fall below 0.05 by chance. That's why `significant_holm` uses the Holm-corrected p-value. The CIs are not corrected, so a CI can exclude 0 while `significant_holm` is `False`. When writing up, lead with patterns that repeat across both models and both codecs rather than single significant rows.
 - **`change_pp` has no p-value.** It says whether compression changed an accent's FPR at all, which its CI already shows. The significance test is on `gap_pp`, since that is RQ2's question.

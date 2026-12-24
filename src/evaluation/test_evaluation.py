@@ -62,10 +62,8 @@ def test_5_reproducibility():
 def test_6_corrections():
     table = pd.DataFrame({"p_value": [0.01, 0.02, 0.04]})
     out = add_corrections(table)
-    assert out["p_bonferroni"].tolist() == pytest.approx([0.03, 0.06, 0.12])
     assert out["p_holm"].tolist() == pytest.approx([0.03, 0.04, 0.04])
     assert out["significant_holm"].tolist() == [True, True, True]
-    assert out["significant_bonferroni"].tolist() == [True, False, False]
 
 
 # --- Extra checks on edge cases -----------------------------------------------------
@@ -148,7 +146,7 @@ def test_corrections_skip_reference_rows():
     out = add_corrections(table)
     assert np.isnan(out.loc[0, "p_holm"])
     assert pd.isna(out.loc[0, "significant_holm"])
-    assert out.loc[1, "p_bonferroni"] == pytest.approx(0.02)  # m = 2, not 3
+    assert out.loc[1, "p_holm"] == pytest.approx(0.02)  # 0.01 x m with m = 2, not 3
 
 
 def test_select_models():

@@ -69,7 +69,7 @@ Because speaker-weighted FPR is the mean of per-speaker rates, resampling speake
 
 | Function | Does |
 | --- | --- |
-| `add_corrections(table, p_col="p_value", alpha=0.05) -> DataFrame` | Takes every row with a non-empty `p_col` (reference rows are empty) and adds `p_holm`, `p_bonferroni`, `significant_holm` and `significant_bonferroni`, using `statsmodels.stats.multitest.multipletests`. |
+| `add_corrections(table, p_col="p_value", alpha=0.05) -> DataFrame` | Takes every row with a non-empty `p_col` (reference rows are empty) and adds `p_holm` and `significant_holm`, using `statsmodels.stats.multitest.multipletests`. |
 
 Call it on the **whole merged table** returned by `replace_rows`, never only on the rows just computed. Otherwise the number of comparisons depends on which models were run.
 
@@ -84,7 +84,7 @@ These functions decide every number in the paper, so check them on toy data wher
 3. **Bootstrap with no variation:** every speaker's rate is 0.1. Every draw is 0.1 and the CI is (0.1, 0.1).
 4. **p-value:** draws that are all positive give p = 0. Draws centred on 0 give p near 1.
 5. **Reproducibility:** `rng_for(42, "globe", "aasist", "g711", "scottish")` gives the same draws in two separate runs.
-6. **Corrections:** for p-values `[0.01, 0.02, 0.04]`, Bonferroni gives `[0.03, 0.06, 0.12]` and Holm gives `[0.03, 0.04, 0.04]`.
+6. **Correction:** for p-values `[0.01, 0.02, 0.04]`, Holm gives `[0.03, 0.04, 0.04]`.
 
 ## Decisions
 
