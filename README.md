@@ -20,7 +20,7 @@ Does compressing audio make deepfake detectors more likely to mistake real voice
 | Research question | Measure |
 | --- | --- |
 | Which accents see more false flags? | False positive rate (FPR) by accent and model. |
-| Does compression widen accent gaps? | Change in FPR in percentage points by accent, relative to the change for US English. |
+| Does compression widen accent gaps? | Change in FPR in percentage points by accent, relative to the change for a reference accent (US English in GLOBE, Southern England English in OpenSLR 83). |
 | How often does the same clip flip? | Share of originally accepted clips flagged as fake after compression, by codec. |
 | Do the patterns hold across datasets? | Compare FPR changes for shared accent groups across both datasets and detectors. |
 
@@ -38,7 +38,7 @@ Weight speakers equally and bootstrap speakers for 95% confidence intervals.
 
 ```
 configs/       shared settings (paths, codecs, target FPR, seed, bootstrap)
-data/          raw/ downloads, interim/ sampled clips + split manifest, processed/ original, opus_12k, g711 (not tracked in git)
+data/          raw/ downloads, interim/ sampled clips + split manifest, processed/ original, opus_12k, g711 (only the manifest is tracked in git)
 models/        pretrained AASIST and SSL detector weights (not tracked in git)
 src/           shared code: data/, codecs/, inference/, evaluation/
 experiments/   00_threshold_calibration/ and one folder per research question (rq1–rq4)
@@ -47,13 +47,15 @@ results/       scores/ (one shared scores table), tables/, figures/
 
 ## How to run
 
+For how steps 1–3 were built, what was checked, and the cluster commands, see [PIPELINE.md](PIPELINE.md).
+
 Setup, once per person: `pip install -r requirements.txt`, then `pip install -e .` (so every script can `import src`), and install ffmpeg (`brew install ffmpeg` on macOS). Check the shared code with `pytest src/evaluation`.
 
 Run the stages in this order:
 
 1. **Prepare data** (`src/data/`): download, sample up to 5 clips per speaker, and make the 20% validation split. Run it once and keep the saved manifest in `data/interim/`. Don't regenerate it, or validation speakers can leak into the test set.
 2. **Apply codecs** (`src/codecs/`): write original, Opus 12 kbps and G.711 versions to `data/processed/`.
-3. **Run inference** (`src/inference/`): score every clip × codec × model once, into a single table in `results/scores/` with columns `clip_id, speaker_id, accent, dataset, split, codec, model, score`.
+3. **Run inference** (`src/inference/`): score every clip × codec × model once, into a single table in `results/scores/` with columns `clip_id, speaker_id, accent, accent_shared, dataset, split, codec, model, score`.
 4. **Calibrate thresholds** (`experiments/00_threshold_calibration/`): one threshold per model at 5% FPR on original validation audio.
 5. **Run the RQ scripts** (`experiments/rq1_…` to `rq4_…`): these only read the scores table and thresholds. They don't re-run the detectors.
 

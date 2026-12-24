@@ -9,10 +9,21 @@ paths:
   tables: results/tables
   figures: results/figures
 
+# Exact dataset versions (Hugging Face repository and commit)
+sources:
+  globe:                      # V3: not speech-enhanced, and keeps speakers' own accent labels
+    repo: MushanW/GLOBE_V3
+    revision: 0eb6d96fca5ef8fc01d0bb4dc1721d0c193f1e72
+  common_voice:               # version 21.0: only its tables, for the speaker ID of each GLOBE clip
+    repo: fsicoli/common_voice_21_0
+    revision: 6516e5e8eef5f4dee99f431f502959ac78821909
+
 seed: 42                      # fixed before any results; don't change
 
 sampling:
   max_clips_per_speaker: 5
+  spare_clips_per_speaker: 3  # drawn as well, to replace unreadable or too-short clips
+  min_duration_s: 2.0
 
 split:
   validation_dataset: globe
@@ -24,8 +35,9 @@ codecs:
   opus_12k:
     codec: libopus
     bitrate: 12k
+    application: voip         # tunes Opus for speech, as voice-message apps do
   g711:
-    codec: pcm_mulaw          # placeholder: mu-law vs a-law, confirm with the team
+    codec: pcm_mulaw          # mu-law
     sample_rate: 8000
 
 models:
@@ -34,6 +46,12 @@ models:
 
 threshold:
   target_fpr: 0.05            # set on original audio only
+
+reporting:
+  min_speakers: 10            # smaller accent groups aren't reported (per dataset; RQ4 counts the accent_shared group)
+  reference_accent:           # what the other accents are compared with, within each dataset
+    globe: us_english
+    openslr83: southern_england_english
 
 bootstrap:
   unit: speaker

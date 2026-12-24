@@ -47,14 +47,50 @@ The script should **refuse to overwrite** an existing manifest unless run with `
 | `split` | validation / test |
 | `source_path` | path to the raw file under `data/raw/` |
 | `duration_s` | clip length in seconds |
+| `gender` | as given by the dataset; may be empty |
 
 The manifest is the one file under `data/` that **is** tracked in git (there's an exception in `.gitignore`), so the whole team uses the same split.
 
 `results/tables/data_speaker_counts.csv`: speakers and clips per dataset × accent × split. The study design asks for speaker counts by accent to be reported, and this is that table.
 
-## Decisions to confirm
+## What we found in the data
 
-- **Minimum clip length.** Very short clips give detectors little to work with. Something like 2 seconds is a reasonable starting point. If agreed, add it to `configs/config.yaml`.
-- **Accent grouping.** Decide which GLOBE labels become which group, which accents count as shared between the datasets (`accent_shared`), and whether to keep only accents with enough speakers (see the minimum group size in RQ1). Recording it in `accent_map.csv` makes the choice reviewable.
-- **GLOBE audio processing.** Check the GLOBE paper and dataset card for whether its clips were enhanced or resampled when the corpus was built. If they were, GLOBE "original" audio is already processed audio, which could raise false flags on its own and should be mentioned when comparing it with OpenSLR 83.
-- **Gender.** Both datasets may record speaker gender. It isn't part of the RQs, but keeping it in the manifest costs nothing and allows a later check.
+**GLOBE has three versions, and only V3 suits this study.**
+
+| | V1 / V2 | V3 (used here) |
+| --- | --- | --- |
+| Audio | enhanced with Adobe Podcast; V2 also upsampled to 44.1 kHz | not enhanced, 24 kHz, silence trimmed (0.4 s per clip on average, in 700 clips checked) |
+| Accent labels | missing ones filled in by a prediction model, without marking which | the speakers' own Common Voice labels; predictions are in a separate column, which we don't use |
+| Speaker ID | included | not included; looked up from the clip's file name in Common Voice 21.0's tables (found for all 723,532 clips) |
+
+Sources: the [V2](https://huggingface.co/datasets/MushanW/GLOBE_V2) and [V3](https://huggingface.co/datasets/MushanW/GLOBE_V3) dataset cards and the [GLOBE paper](https://arxiv.org/abs/2406.14875). V3's audio comes from Common Voice MP3s, so "original" is still audio that was compressed once.
+
+**OpenSLR 83 speaker numbers repeat across dialects.** File names look like `wef_12484_01482829612` (dialect and gender, speaker number, line number). There are only 32 different numbers but 120 speakers, so the speaker ID has to be the code **and** the number: `openslr83_wef_12484`.
+
+**OpenSLR 83 is small:** Irish 3 speakers (all male), Midlands 5, Scottish 17, Northern 19, Welsh 19, Southern 57.
+
+## How `accent_map.csv` was filled in
+
+It has one row for every accent label in GLOBE V3 and OpenSLR 83 (704 rows). A row is a label, not a speaker.
+
+| Column | Meaning |
+| --- | --- |
+| `dataset` | `globe` or `openslr83` |
+| `accent_raw` | the label exactly as the dataset gives it; for OpenSLR 83, the dialect in the zip name |
+| `accent` | the clean group, used for RQ1 and RQ2; **empty means dropped** |
+| `accent_shared` | the group used to compare the datasets in RQ4; empty if the other dataset doesn't have it |
+| `note` | why the label was kept or dropped; empty for a standard label kept as is |
+
+Two accent columns are needed because OpenSLR 83 splits England into Southern, Midlands and Northern, and GLOBE doesn't. `accent` keeps that detail, and `accent_shared` calls them all `england_english`.
+
+The rules, which drop 749 of the 12,513 GLOBE speakers who gave an accent:
+
+- Common Voice lets speakers pick from a fixed list, add their own words, or both. A speaker is kept if they picked **exactly one** accent from the list.
+- Extra words that describe a place or style within that accent are fine ("Scottish English,Glaswegian"). So are local languages and communities of that country or region ("Filipino,Bisaya", "United States English,Chicano English"). Extra words naming an accent or first language from somewhere else, or a speech condition, drop the speaker.
+- Speakers who only wrote their own words are dropped (326 labels, 458 speakers). No single one of these groups has more than about 50 speakers (German is the largest).
+- One standard label, South Atlantic, is dropped because it has too few speakers.
+- Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
+
+## Decisions
+
+These are settled and listed in [PIPELINE.md](../../PIPELINE.md#decisions): GLOBE V3, the accent grouping, the 2-second minimum clip length and the smallest accent group to report. Gender is kept in the manifest for a later check; it isn't part of the RQs.

@@ -12,10 +12,10 @@ detector difference = change(SSL) − change(AASIST)            # same dataset
 
 A difference near 0 with a narrow CI means the change is similar in both. A result is more convincing if compression moves FPR in the same direction in both datasets and both detectors.
 
-> [!IMPORTANT]
-> **To settle with the team** (details under "Decisions to confirm")
-> - **Shared accent groups:** agree on `accent_shared` in `src/data/accent_map.csv` **before anyone runs data preparation**. RQ4 can't run without it.
-> - **Minimum group size:** still open from RQ1. It matters most here, since some OpenSLR 83 groups may be very small, Irish English in particular. The speaker counts haven't been checked yet.
+> [!NOTE]
+> **Settled with the team** (details under "Decisions")
+> - **Shared accent groups:** England, Scottish, Welsh and Irish English, already filled in as `accent_shared` in the scores table.
+> - **Minimum group size:** 10 speakers in each dataset. Irish English has only 3 in OpenSLR 83, so RQ4 compares England, Scottish and Welsh English.
 
 ## Inputs
 
@@ -115,12 +115,12 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 
 **Output:** `results/figures/rq4_change_by_dataset.png`
 
-## Decisions to confirm
+## Decisions
 
 - **"Not significant" doesn't mean "the same".** A high p-value on `diff_pp` can simply mean there are too few speakers to tell. Don't write that a pattern holds because the difference isn't significant. Base that claim on `agreement` and on how narrow the CI of `diff_pp` is.
 - **`same_direction` allows different sizes.** Two changes can both be increases and still differ a lot. Read `agreement` together with `diff_pp`.
-- **Shared accent groups.** The team needs to agree on `accent_shared` in `accent_map.csv` before data preparation is run. If several OpenSLR 83 accents are merged into one England group, the region with the most speakers counts the most, and GLOBE's England speakers may have a different regional mix.
-- **Small groups.** Use the same minimum group size as RQ1, and apply it to **both** datasets. Some OpenSLR 83 groups may be very small, Irish English in particular, so check `results/tables/data_speaker_counts.csv` before deciding which groups to compare.
+- **Shared accent groups.** Decided: OpenSLR 83's Southern (57 speakers), Northern (19) and Midlands (5) accents are merged into one England group, to match GLOBE's label. The region with the most speakers counts the most, and GLOBE's England speakers may have a different regional mix.
+- **Small groups.** Decided: at least 10 speakers per `accent_shared` group (`reporting.min_speakers` in `configs/config.yaml`), in **both** datasets. This leaves out Irish English (3 speakers in OpenSLR 83). Counts are in `results/tables/data_speaker_counts.csv`.
 - **The datasets differ in more than speakers.** Recording conditions, scripts and earlier processing all differ (see the GLOBE audio processing note in `src/data/README.md`). RQ4 can show whether a pattern repeats, but not why it differs if it doesn't.
 - **Different starting points.** The thresholds come from GLOBE US English speakers, so OpenSLR 83 may start far from 5% FPR on original audio. A group that already has a high FPR has less room to rise. That's why the original FPRs are in the tables. Don't recalibrate per dataset.
 - **No correlation across accents.** There will only be a few shared groups, too few for a meaningful correlation or ranking between datasets. Report each group instead.

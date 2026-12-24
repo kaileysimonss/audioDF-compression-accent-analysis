@@ -43,9 +43,9 @@ Read the bitrate, μ-law vs A-law and other settings from `configs/config.yaml` 
 - **Parallel:** clips are independent, so run them in parallel (for example with `concurrent.futures`). This step can take a while for thousands of clips.
 - **Check at the end:** every manifest clip should have all three files, and each compressed file should be about as long as its original (within ~0.05 s). Print any that are missing or differ, and stop with an error if there are any.
 
-## Decisions to confirm
+## Notes on the settings
 
 - **G.711 is a bandwidth change as well as compression.** Going down to 8 kHz removes everything above 4 kHz, the way a phone call does. The detectors then see 16 kHz audio with no high frequencies. That's realistic for phone audio, but the paper should say the G.711 effect includes this bandwidth loss and isn't only codec artefacts.
-- **μ-law or A-law.** μ-law is the North American and Japanese standard, A-law the European one. They're very similar. The config currently says μ-law; the team should confirm.
-- **Opus settings.** `-application voip` tunes Opus for speech, as voice-message apps do. Opus uses variable bitrate by default, so 12 kbps is an average. If agreed, add the application mode to `configs/config.yaml` so it's recorded.
+- **μ-law, not A-law.** μ-law is the North American and Japanese standard, A-law the European one. They're very similar.
+- **Opus settings.** `-application voip` tunes Opus for speech, as voice-message apps do. Opus uses variable bitrate by default, so 12 kbps is an average.
 - **Loudness.** The plan above doesn't change loudness. Keep it that way unless a detector turns out to be sensitive to volume. If loudness normalization is added, apply it to the original before any codec, so all three versions get it.
