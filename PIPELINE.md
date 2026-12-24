@@ -2,7 +2,7 @@
 
 A guide to what was built for data preparation, codecs and inference, why, and what has been checked. The README in each `src/` folder is the original spec; this page describes the code that follows it.
 
-**Status, Dec 24:** steps 1 and 2 have been run in full on the cluster, and `manifest.csv` and `data_speaker_counts.csv` are committed. Scoring hasn't run yet, so `scores.csv` doesn't exist yet.
+**Status, Dec 24:** steps 1 to 3 have been run in full on the cluster. `manifest.csv`, `data_speaker_counts.csv` and `scores.csv` are committed, so threshold calibration can start.
 
 ## Overview
 
@@ -69,7 +69,8 @@ Both detectors are used as released, with no training. Exact versions are in the
 | Download | complete: every chosen GLOBE clip and all of OpenSLR 83 |
 | Codecs | all 43,501 clips have all three versions, lengths match |
 | Detector setup from a fresh clone | works |
-| Both detectors, all three versions | 45 clips, all scores finite; a second run scored nothing twice |
+| Both detectors, all three versions | the full cluster run gave 261,006 scores (43,501 clips × 3 versions × 2 models), all finite, none missing or repeated, labels match the manifest |
+| GPU against laptop CPU, 20 clips | original and G.711 agree within 0.06. Opus differs more (up to 3.0 on one clip, median 0.3 to 0.4), probably because the laptop has a different ffmpeg/Opus version. All Opus clips behind `scores.csv` were made on the cluster, so use those |
 | Evaluation code (`src/evaluation`) | runs on made-up scores for the full clip list |
 
 **Score direction**, on 150 real and 150 fake clips from ASVspoof 2019 LA (the benchmark both were trained on):
@@ -90,13 +91,11 @@ These are small pilot numbers, not results. They suggest V3's processing changes
 
 **A limitation to discuss.** With the threshold set so that 5% of the 60 US clips are flagged, `ssl` still caught 84% of the 150 benchmark fakes, but `aasist` caught only 27%. The study has no fake clips, so its results won't show this.
 
-**Cluster GPU:** a test job on `mit_normal_gpu` got an L40S (46 GB) with driver 595.112.07 and CUDA 13.2, which the current PyTorch and ONNX Runtime packages support on paper.
-
-**Not tested yet:** scoring on a GPU.
+**Cluster GPU:** a test job on `mit_normal_gpu` got an L40S (46 GB) with driver 595.112.07 and CUDA 13.2, and the full scoring run finished on a cluster GPU. The exact package versions are in `cluster/environment.txt`.
 
 ## Running it on MIT Engaging
 
-Setup and `prepare.sbatch` have been run; `score.sbatch` hasn't yet. Open a shell on the cluster and clone the repo into `~/orcd/scratch`, since the audio is too big for the home folder. Until this work is merged, check out the `claire/data-pipeline` branch. Then, from the repo folder:
+All of this has been run, so it only needs repeating if the data or settings change. Open a shell on the cluster and clone the repo into `~/orcd/scratch`, since the audio is too big for the home folder. Until this work is merged, check out the `claire/data-pipeline` branch. Then, from the repo folder:
 
 ```bash
 bash cluster/setup.sh                                                    # once: packages, tests, detectors
