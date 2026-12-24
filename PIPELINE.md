@@ -126,7 +126,8 @@ Confirmed by Kailey, Dec 23:
 
 Set in `configs/config.yaml`, no objections raised: 2-second minimum clip length, Opus speech mode, μ-law for G.711, and scoring the first 4 seconds of each clip.
 
-Still open:
+Confirmed by Kailey, Dec 24 (settings under `reporting` in `configs/config.yaml`):
 
-- The smallest accent group to report (OpenSLR 83 has only 3 Irish and 5 Midlands speakers).
-- The RQ2 reference accent for OpenSLR 83, which has no US English. Keeping the datasets separate points to a reference from within OpenSLR 83, such as Southern England English (option 1 in the RQ2 README).
+- An accent needs at least 10 speakers to be reported, for now. In OpenSLR 83 this leaves out Irish (3 speakers) and Midlands (5) in RQ1 and RQ2. Every GLOBE accent has more than 10.
+- In RQ4, Midlands counts as part of the broad England English group. The manifest's `accent_shared` column already does this: `england_english` has 81 OpenSLR 83 speakers (57 Southern, 19 Northern, 5 Midlands). Irish still has only 3 there.
+- OpenSLR 83 accents are compared with Southern England English, since that dataset has no US English.

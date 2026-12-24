@@ -49,6 +49,12 @@ models:
 threshold:
   target_fpr: 0.05            # set on original audio only
 
+reporting:
+  min_speakers: 10            # smaller accent groups aren't reported (per dataset; RQ4 counts the accent_shared group)
+  reference_accent:           # what the other accents are compared with, within each dataset
+    globe: us_english
+    openslr83: southern_england_english
+
 bootstrap:
   unit: speaker
   n_samples: 1000             # placeholder: confirm with the team
