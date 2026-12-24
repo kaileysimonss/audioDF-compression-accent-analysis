@@ -71,7 +71,7 @@ Both detectors are used as released, with no training. Exact versions are in the
 | Detector setup from a fresh clone | works |
 | Both detectors, all three versions | the full cluster run gave 261,006 scores (43,501 clips × 3 versions × 2 models), all finite, none missing or repeated, labels match the manifest |
 | GPU against laptop CPU, 20 clips | original and G.711 agree within 0.06. Opus differs more (up to 3.0 on one clip, median 0.3 to 0.4), probably because the laptop has a different ffmpeg/Opus version. All Opus clips behind `scores.csv` were made on the cluster, so use those |
-| Evaluation code (`src/evaluation`) | runs on made-up scores for the full clip list |
+| Evaluation code (`src/evaluation`) | works on the real `scores.csv`. In a trial calibration (not saved), US English test speakers came out at 4.9% FPR for `aasist` and 4.5% for `ssl` on original audio, close to the 5% target |
 
 **Score direction**, on 150 real and 150 fake clips from ASVspoof 2019 LA (the benchmark both were trained on):
 
