@@ -86,6 +86,6 @@ These functions decide every number in the paper, so check them on toy data wher
 5. **Reproducibility:** `rng_for(42, "globe", "aasist", "g711", "scottish")` gives the same draws in two separate runs.
 6. **Corrections:** for p-values `[0.01, 0.02, 0.04]`, Bonferroni gives `[0.03, 0.06, 0.12]` and Holm gives `[0.03, 0.04, 0.04]`.
 
-## Decisions to confirm
+## Decisions
 
-- **Minimum group size.** When the team agrees the minimum speakers per accent, add it to `configs/config.yaml` and a helper here, so RQ1–RQ4 drop or mark the same groups.
+- **Minimum group size.** Decided: 10 speakers, in `configs/config.yaml` as `reporting.min_speakers`. A helper that applies it still has to be added here, so RQ1–RQ4 leave out the same groups.

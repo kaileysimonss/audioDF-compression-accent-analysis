@@ -69,15 +69,6 @@ Sources: the [V2](https://huggingface.co/datasets/MushanW/GLOBE_V2) and [V3](htt
 
 **OpenSLR 83 is small:** Irish 3 speakers (all male), Midlands 5, Scottish 17, Northern 19, Welsh 19, Southern 57.
 
-## Raw Common Voice, next to GLOBE (optional, off by default)
-
-With `include_common_voice: false`, the manifest has only GLOBE and OpenSLR 83. Set it to `true` before downloading and making the manifest to add a third dataset, `common_voice`: the raw MP3 of **exactly the clips sampled from GLOBE**. So either answer from the team works without a new sample:
-
-- **Keep GLOBE:** the raw copies show how much GLOBE's own processing changes the scores, on the same people and sentences.
-- **Use raw Common Voice instead:** also set `split.validation_dataset: common_voice` before making the manifest. The validation speakers are the same people either way.
-
-GLOBE and Common Voice hold the same people, so the validation speakers' other copy is left out of the test set. The two are also **not independent datasets**: agreement between them isn't evidence for RQ4, which still needs OpenSLR 83. Scoring time roughly doubles.
-
 ## How `accent_map.csv` was filled in
 
 It has one row for every accent label in GLOBE V3 and OpenSLR 83 (704 rows). A row is a label, not a speaker.
@@ -100,9 +91,6 @@ The rules, which drop 749 of the 12,513 GLOBE speakers who gave an accent:
 - One standard label, South Atlantic, is dropped because it has too few speakers.
 - Shared groups for RQ4: England (GLOBE England; OpenSLR 83 Southern, Midlands and Northern), Irish, Scottish and Welsh.
 
-## Decisions to confirm
+## Decisions
 
-- **Minimum clip length.** Very short clips give detectors little to work with. Something like 2 seconds is a reasonable starting point. If agreed, add it to `configs/config.yaml`.
-- **Accent grouping.** Decide which GLOBE labels become which group, which accents count as shared between the datasets (`accent_shared`), and whether to keep only accents with enough speakers (see the minimum group size in RQ1). Recording it in `accent_map.csv` makes the choice reviewable.
-- **GLOBE audio processing.** Check the GLOBE paper and dataset card for whether its clips were enhanced or resampled when the corpus was built. If they were, GLOBE "original" audio is already processed audio, which could raise false flags on its own and should be mentioned when comparing it with OpenSLR 83.
-- **Gender.** Both datasets may record speaker gender. It isn't part of the RQs, but keeping it in the manifest costs nothing and allows a later check.
+These are settled and listed in [PIPELINE.md](../../PIPELINE.md#decisions): GLOBE V3, the accent grouping, the 2-second minimum clip length and the smallest accent group to report. Gender is kept in the manifest for a later check; it isn't part of the RQs.

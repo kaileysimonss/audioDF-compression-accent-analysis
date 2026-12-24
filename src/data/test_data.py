@@ -1,7 +1,5 @@
 """Checks on made-up clips and on accent_map.csv. Run with: pytest src/data"""
 
-import copy
-
 import numpy as np
 import pandas as pd
 import pytest
@@ -25,16 +23,13 @@ MAP = pd.DataFrame([("globe", "US", "us_english", ""), ("globe", "England", "eng
 @pytest.fixture
 def clips():
     globe = fake_clips("globe", {**{f"us{i}": ("US", 7) for i in range(50)}, "one": ("England", 1), "odd": ("??", 5), "blank": ("", 5)})
-    globe.loc[globe["speaker_id"] == "globe_one", "accent_raw"] = "England"
     mixed = fake_clips("globe", {"mixed": ("US", 4)})
     mixed.loc[0, "accent_raw"] = "England"
     return [pd.concat([globe, mixed], ignore_index=True), fake_clips("openslr83", {"s1": ("southern_english", 30)})]
 
 
-def build(clips, length=lambda path: 4.0, raw=False):
-    config = copy.deepcopy(load_config())
-    config["include_common_voice"] = raw
-    return mm.build(config, clips, MAP, measure=length)
+def build(clips, length=lambda path: 4.0):
+    return mm.build(load_config(), clips, MAP, measure=length)
 
 
 def test_sampling_split_and_drops(clips):
@@ -46,35 +41,6 @@ def test_sampling_split_and_drops(clips):
     assert set(validation["accent"]) == {"us_english"} and set(validation["dataset"]) == {"globe"}
     assert m.groupby("speaker_id")["split"].nunique().max() == 1
     assert m["clip_id"].is_unique and list(m.columns) == mm.COLUMNS
-
-
-def test_common_voice_only_adds_rows(clips):
-    without, m = build(clips), build(clips, raw=True)
-    assert set(without["dataset"]) == {"globe", "openslr83"}
-    pd.testing.assert_frame_equal(without, m[m["dataset"] != "common_voice"].reset_index(drop=True))
-
-
-def test_common_voice_mirrors_globe_without_validation_speakers(clips):
-    m = build(clips, raw=True)
-    globe, raw = m[(m["dataset"] == "globe") & (m["split"] == "test")], m[m["dataset"] == "common_voice"]
-    assert set(raw["split"]) == {"test"} and len(raw)
-    same = lambda d, prefix: set(zip(d["clip_id"].str.removeprefix(prefix), d["speaker_id"].str.removeprefix(prefix), d["accent"]))
-    assert same(globe, "globe_") == same(raw, "common_voice_")
-
-
-def test_switching_the_validation_dataset_keeps_the_same_people(clips):
-    config = copy.deepcopy(load_config())
-    config["include_common_voice"] = True
-    people = {}
-    for name in ("globe", "common_voice"):
-        config["split"]["validation_dataset"] = name
-        m = mm.build(config, clips, MAP, measure=lambda path: 4.0)
-        validation = m[m["split"] == "validation"]
-        assert set(validation["dataset"]) == {name}
-        people[name] = set(validation["speaker_id"].str.removeprefix(name + "_"))
-        others = m.loc[m["split"] == "test", "speaker_id"].str.replace(r"^(globe|common_voice)_", "", regex=True)
-        assert not people[name] & set(others)
-    assert people["globe"] == people["common_voice"]
 
 
 def test_same_result_whatever_the_input_order(clips):
@@ -107,5 +73,5 @@ def test_accent_map():
     shared = used[used["accent_shared"] != ""].groupby("accent_shared")["dataset"].nunique()
     assert (shared == 2).all()   # a shared group must exist in both datasets
     assert (used.groupby(["dataset", "accent"])["accent_shared"].nunique() == 1).all()
-    assert config["split"]["validation_accent"] in set(used.loc[used["dataset"] == "globe", "accent"])   # Common Voice shares GLOBE's map
+    assert config["split"]["validation_accent"] in set(used.loc[used["dataset"] == "globe", "accent"])
     assert set(table.loc[table["dataset"] == "openslr83", "accent_raw"]) == {n.rsplit("_", 1)[0] for n in mm.SLR83_ZIPS}

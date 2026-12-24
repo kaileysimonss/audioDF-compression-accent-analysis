@@ -1,11 +1,10 @@
 """Download the study's data into data/raw/. Safe to re-run: finished files are skipped.
 
-    python -m src.data.download [--dataset globe|common_voice|openslr83|all] [--labels-only]
+    python -m src.data.download [--dataset globe|openslr83|all] [--workers N]
 
 GLOBE V3 is about 165 GB, most of it clips the study can't use (no accent label) or won't sample.
 So its labels are read first, each speaker's candidate clips are drawn from them with the config
-seed, and only those clips are kept. The same clips are then taken from raw Common Voice
-if include_common_voice is on (48 GB of archives, read once and not stored). OpenSLR 83 is downloaded whole (about 7 GB).
+seed, and only those clips are kept. OpenSLR 83 is downloaded whole (about 7 GB).
 """
 
 from __future__ import annotations
@@ -13,7 +12,6 @@ from __future__ import annotations
 import argparse
 import io
 import shutil
-import tarfile
 import urllib.request
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -25,7 +23,7 @@ import pyarrow.parquet as pq
 from src.data.hub import RemoteFile, list_files, resolve
 from src.evaluation.config import REPO_ROOT, load_config
 
-LABEL_COLUMNS = ["common_voice_path", "common_voice_accents", "common_voice_gender", "predicted_accent", "snr"]
+LABEL_COLUMNS = ["common_voice_path", "common_voice_accents", "common_voice_gender"]
 CV_TABLES = "transcript/en"
 SLR83 = "https://www.openslr.org/resources/83"
 SLR83_ZIPS = ["irish_english_male"] + [f"{d}_english_{g}" for d in ("midlands", "northern", "scottish", "southern", "welsh")
@@ -123,44 +121,6 @@ def globe_audio(config: dict, workers: int) -> None:
         raise SystemExit(f"{len(missing)} GLOBE clips missing, for example {missing[:3]}")
 
 
-# --- Raw Common Voice -----------------------------------------------------------------------
-
-def fetch_archive(repo: str, revision: str, name: str, wanted: set[str], folder: str) -> int:
-    """Read one .tar from start to end, saving only the wanted MP3s, exactly as stored."""
-    marker = Path(folder) / f".done_{Path(name).stem}"
-    if marker.exists():
-        return 0
-    saved = 0
-    url, _ = resolve(repo, revision, name)
-    with urllib.request.urlopen(url, timeout=120) as r, tarfile.open(fileobj=r, mode="r|") as archive:
-        for member in archive:
-            clip = Path(member.name).name
-            if clip in wanted:
-                out = Path(folder) / clip
-                out.with_suffix(".tmp").write_bytes(archive.extractfile(member).read())
-                out.with_suffix(".tmp").replace(out)
-                saved += 1
-    marker.touch()
-    return saved
-
-
-def common_voice_audio(config: dict, workers: int) -> None:
-    """The raw MP3 of every GLOBE candidate clip. All of GLOBE V3 is in the train, dev and test archives."""
-    cv, folder = config["sources"]["common_voice"], raw_dir(config, "common_voice/clips")
-    wanted = {Path(p).stem + ".mp3" for p in globe_candidates(config)["source_path"]}
-    archives = [f for f in list_files(cv["repo"], cv["revision"], ".tar")
-                if f.startswith(("audio/en/train/", "audio/en/dev/", "audio/en/test/"))]
-    print(f"Common Voice: {len(wanted)} clips from {len(archives)} archives", flush=True)
-    with ProcessPoolExecutor(workers) as pool:
-        jobs = [pool.submit(fetch_archive, cv["repo"], cv["revision"], a, wanted, str(folder)) for a in archives]
-        for i, job in enumerate(jobs, 1):
-            print(f"  {i}/{len(jobs)} archives, {job.result()} clips saved", flush=True)
-    missing = [w for w in wanted if not (folder / w).exists()]
-    if missing:
-        raise SystemExit(f"{len(missing)} Common Voice clips missing, for example {missing[:3]}. "
-                         f"If accent_map.csv changed, delete {folder}/.done_* and run again.")
-
-
 # --- OpenSLR 83 -----------------------------------------------------------------------------
 
 def openslr83(config: dict) -> None:
@@ -188,18 +148,13 @@ def openslr83(config: dict) -> None:
 def main() -> None:
     config = load_config()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dataset", choices=["globe", "common_voice", "openslr83", "all"], default="all")
-    ap.add_argument("--labels-only", action="store_true", help="GLOBE: stop after the labels")
+    ap.add_argument("--dataset", choices=["globe", "openslr83", "all"], default="all")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     if args.dataset != "openslr83":
-        globe_labels(config, args.workers)   # Common Voice uses GLOBE's clip list too
-    if args.dataset in ("globe", "all") and not args.labels_only:
+        globe_labels(config, args.workers)
         globe_audio(config, args.workers)
-    wants_raw = args.dataset == "common_voice" or (args.dataset == "all" and config["include_common_voice"])
-    if wants_raw and not args.labels_only:
-        common_voice_audio(config, args.workers)
-    if args.dataset in ("openslr83", "all"):
+    if args.dataset != "globe":
         openslr83(config)
 
 

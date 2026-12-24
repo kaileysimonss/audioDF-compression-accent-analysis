@@ -14,21 +14,19 @@ sources:
   globe:                      # V3: not speech-enhanced, and keeps speakers' own accent labels
     repo: MushanW/GLOBE_V3
     revision: 0eb6d96fca5ef8fc01d0bb4dc1721d0c193f1e72
-  common_voice:               # raw MP3s, and the speaker ID of each GLOBE clip (Common Voice 21.0)
+  common_voice:               # version 21.0: only its tables, for the speaker ID of each GLOBE clip
     repo: fsicoli/common_voice_21_0
     revision: 6516e5e8eef5f4dee99f431f502959ac78821909
-
-include_common_voice: false   # true: also use the raw Common Voice copy of every sampled GLOBE clip
 
 seed: 42                      # fixed before any results; don't change
 
 sampling:
   max_clips_per_speaker: 5
   spare_clips_per_speaker: 3  # drawn as well, to replace unreadable or too-short clips
-  min_duration_s: 2.0         # proposed: confirm with the team
+  min_duration_s: 2.0
 
 split:
-  validation_dataset: globe   # or common_voice (needs include_common_voice: true): same speakers and clips, raw audio
+  validation_dataset: globe
   validation_accent: us_english
   validation_speaker_share: 0.20
 
@@ -37,9 +35,9 @@ codecs:
   opus_12k:
     codec: libopus
     bitrate: 12k
-    application: voip         # proposed: tunes Opus for speech, as voice-message apps do
+    application: voip         # tunes Opus for speech, as voice-message apps do
   g711:
-    codec: pcm_mulaw          # placeholder: mu-law vs a-law, confirm with the team
+    codec: pcm_mulaw          # mu-law
     sample_rate: 8000
 
 models:

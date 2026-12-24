@@ -31,7 +31,7 @@ def ffmpeg_path() -> str:
     if not path:
         raise SystemExit("ffmpeg not found. Install it, or set FFMPEG=/path/to/ffmpeg.")
     encoders = subprocess.run([path, "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
-    missing = [e for e in ("libopus", "pcm_mulaw", "pcm_alaw") if e not in encoders]
+    missing = [e for e in ("libopus", "pcm_mulaw") if e not in encoders]
     if missing:
         raise SystemExit(f"{path} has no {missing} encoder; install an ffmpeg build with Opus support.")
     return path

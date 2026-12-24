@@ -74,11 +74,11 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 
 **Output:** `results/figures/rq1_fpr_by_accent.png`
 
-## Decisions to confirm
+## Decisions
 
 - **Score direction.** AASIST and SSL detectors don't always agree on whether a higher score means "real" or "fake". Standardize this once in `src/inference/` (for example, higher = more likely fake) so that "flagged" means the same thing everywhere.
-- **Minimum group size.** Accent groups with very few speakers will have very wide CIs. Agree on a minimum (for example, 10 speakers) and either drop smaller groups or mark them in the table and figure. If agreed, add it to `configs/config.yaml`.
+- **Minimum group size.** Accent groups with very few speakers will have very wide CIs. Decided: groups with fewer than 10 speakers aren't reported (`reporting.min_speakers` in `configs/config.yaml`).
 - **Accent labels.** GLOBE and OpenSLR 83 name accents differently. Keep each dataset's own labels here. Mapping them to shared groups is RQ4's job.
-- **OpenSLR 83 reference accent.** OpenSLR 83 has no US English, so it needs its own reference accent (for example, Southern England English). Use the same choice as RQ2.
+- **OpenSLR 83 reference accent.** OpenSLR 83 has no US English, so its reference is Southern England English, as in RQ2 (`reporting.reference_accent` in `configs/config.yaml`).
 - **Multiple comparisons.** The table tests many accent × model × codec × dataset combinations, so a few uncorrected p-values will fall below 0.05 by chance. That's why the significance columns use corrected p-values: Holm as the main result, Bonferroni as a stricter check. The CIs are not corrected, so a CI can exclude 0 while `significant_holm` is `False`. A row that is significant under Bonferroni is significant under Holm too, but not the other way round. When writing up, lead with patterns that repeat across both models and both codecs rather than single significant rows.
 - **FPR calculation.** Put the speaker-weighted FPR, bootstrap, p-value, Holm and Bonferroni functions in `src/evaluation/`, not in this script, so RQ2–RQ4 calculate them the same way.

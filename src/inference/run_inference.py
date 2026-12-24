@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -84,7 +85,7 @@ def main() -> None:
         model = detector.load_model(device)
         for codec in codecs:
             done = set()
-            if not args.force and pd.io.common.file_exists(args.out):
+            if not args.force and Path(args.out).exists():
                 old = pd.read_csv(args.out)
                 done = set(old.loc[(old["model"] == name) & (old["codec"] == codec), "clip_id"])
             todo = manifest[~manifest["clip_id"].isin(done)]

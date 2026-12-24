@@ -2,7 +2,7 @@
 
 A guide to what was built for data preparation, codecs and inference, why, and what has been checked. The README in each `src/` folder is the original spec; this page describes the code that follows it.
 
-**Status, Dec 23:** the code is written and tested on small samples. The full run on the cluster hasn't happened yet, so `manifest.csv`, `data_speaker_counts.csv` and `scores.csv` don't exist yet.
+**Status, Dec 24:** steps 1 and 2 have been run in full on the cluster, and `manifest.csv` and `data_speaker_counts.csv` are committed. Scoring hasn't run yet, so `scores.csv` doesn't exist yet.
 
 ## Overview
 
@@ -38,8 +38,6 @@ If you only work on the thresholds or the research questions, you don't need to 
 
 The seed is 42 throughout. The manifest has 43,501 clips from 11,839 speakers.
 
-**Optional: raw Common Voice.** With `include_common_voice: true`, the raw recording of every sampled GLOBE clip is added as a third dataset. It's off by default.
-
 ## 2. Codecs
 
 1. `original`: the raw file converted to 16 kHz mono 16-bit WAV.
@@ -65,11 +63,11 @@ Both detectors are used as released, with no training. Exact versions are in the
 
 | Check | Result |
 | --- | --- |
-| Unit tests (`pytest src`) | 35 pass |
+| Unit tests (`pytest src`) | 32 pass |
 | GLOBE V3 speaker lookup | all 723,532 clips matched |
 | Clip choice and split, on the full label lists | works; the full cluster run gave 43,501 clips from 11,839 speakers, none unreadable, 592 candidates under 2 seconds left out |
-| Download | works on one GLOBE file and one OpenSLR 83 zip |
-| Codecs | 660 clips, all versions made, lengths match |
+| Download | complete: every chosen GLOBE clip and all of OpenSLR 83 |
+| Codecs | all 43,501 clips have all three versions, lengths match |
 | Detector setup from a fresh clone | works |
 | Both detectors, all three versions | 45 clips, all scores finite; a second run scored nothing twice |
 | Evaluation code (`src/evaluation`) | runs on made-up scores for the full clip list |
@@ -88,15 +86,13 @@ Both detectors are used as released, with no training. Exact versions are in the
 | `aasist` | 90.0% | 87.8% |
 | `ssl` | 35.0% | 33.9% |
 
-These are small pilot numbers, not results. They show that V3's processing changes little, and that the benchmark thresholds don't suit this data, which is why the study sets its own.
+These are small pilot numbers, not results. They suggest V3's processing changes little, and that the benchmark thresholds don't suit this data, which is why the study sets its own.
 
 **A limitation to discuss.** With the threshold set so that 5% of the 60 US clips are flagged, `ssl` still caught 84% of the 150 benchmark fakes, but `aasist` caught only 27%. The study has no fake clips, so its results won't show this.
 
 **Cluster GPU:** a test job on `mit_normal_gpu` got an L40S (46 GB) with driver 595.112.07 and CUDA 13.2, which the current PyTorch and ONNX Runtime packages support on paper.
 
-**Cluster run, Dec 24:** setup, the full download, the manifest and all three codec versions finished. Every version of every clip exists and the lengths match.
-
-**Not tested yet:** scoring on a GPU, and the full raw Common Voice download.
+**Not tested yet:** scoring on a GPU.
 
 ## Running it on MIT Engaging
 
