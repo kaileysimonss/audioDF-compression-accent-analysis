@@ -36,7 +36,7 @@ If you only work on the thresholds or the research questions, you don't need to 
 3. Drop clips that can't be read or are under 2 seconds, and use spares in their place.
 4. Put 20% of GLOBE's US English speakers in `validation`. The split is by speaker. Everyone else is `test`.
 
-The seed is 42 throughout. From the labels, expect about 43,600 clips from about 11,900 speakers.
+The seed is 42 throughout. The manifest has 43,501 clips from 11,839 speakers.
 
 **Optional: raw Common Voice.** With `include_common_voice: true`, the raw recording of every sampled GLOBE clip is added as a third dataset. It's off by default.
 
@@ -67,7 +67,7 @@ Both detectors are used as released, with no training. Exact versions are in the
 | --- | --- |
 | Unit tests (`pytest src`) | 35 pass |
 | GLOBE V3 speaker lookup | all 723,532 clips matched |
-| Clip choice and split, on the full label lists | works; clip lengths were estimated, not measured |
+| Clip choice and split, on the full label lists | works; the full cluster run gave 43,501 clips from 11,839 speakers, none unreadable, 592 candidates under 2 seconds left out |
 | Download | works on one GLOBE file and one OpenSLR 83 zip |
 | Codecs | 660 clips, all versions made, lengths match |
 | Detector setup from a fresh clone | works |
@@ -94,11 +94,13 @@ These are small pilot numbers, not results. They show that V3's processing chang
 
 **Cluster GPU:** a test job on `mit_normal_gpu` got an L40S (46 GB) with driver 595.112.07 and CUDA 13.2, which the current PyTorch and ONNX Runtime packages support on paper.
 
-**Not tested yet:** the cluster scripts, scoring on a GPU, the full download, and the full raw Common Voice download.
+**Cluster run, Dec 24:** setup, the full download, the manifest and all three codec versions finished. Every version of every clip exists and the lengths match.
+
+**Not tested yet:** scoring on a GPU, and the full raw Common Voice download.
 
 ## Running it on MIT Engaging
 
-These scripts haven't been run on the cluster yet. Open a shell on the cluster and clone the repo into `~/orcd/scratch`, since the audio is too big for the home folder. Until this work is merged, check out the `claire/data-pipeline` branch. Then, from the repo folder:
+Setup and `prepare.sbatch` have been run; `score.sbatch` hasn't yet. Open a shell on the cluster and clone the repo into `~/orcd/scratch`, since the audio is too big for the home folder. Until this work is merged, check out the `claire/data-pipeline` branch. Then, from the repo folder:
 
 ```bash
 bash cluster/setup.sh                                                    # once: packages, tests, detectors
@@ -108,6 +110,8 @@ sbatch cluster/score.sbatch                                              # every
 ```
 
 Each job writes a log in the repo folder (`accent_prepare_<job>.log`, `accent_score_<job>.log`). If a job stops early, submit it again.
+
+If the queue is long, `sbatch --partition=mit_normal,mit_preemptable --requeue cluster/prepare.sbatch` can start much sooner (for scoring: `mit_normal_gpu,mit_preemptable`). Jobs on `mit_preemptable` can be stopped partway, but the scripts continue from what is already saved.
 
 Commit afterwards: `data/interim/manifest.csv`, `results/tables/data_speaker_counts.csv`, `results/scores/scores.csv`, and `cluster/environment.txt` (the exact package versions).
 
