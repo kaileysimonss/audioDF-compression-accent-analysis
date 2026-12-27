@@ -5,7 +5,7 @@ in both datasets? Unlike the FPR analysis, this doesn't depend on the threshold,
 it still shows movement in OpenSLR 83, whose FPRs are near 0% at the GLOBE-based
 threshold. See README.md in this folder.
 
-    python experiments/rq4_cross_dataset/rq4_score_shift.py --model all
+    python experiments/rq4_cross_dataset/exploratory/rq4_score_shift.py --model all
 
 Shift sizes are in each detector's own score units, so they must NOT be compared
 between AASIST and SSL.
@@ -23,7 +23,7 @@ import pandas as pd
 try:
     from src.evaluation import bootstrap_mean, ci, load_config, load_scores, replace_rows, rng_for, select_models
 except ModuleNotFoundError:  # not installed with `pip install -e .`: fall back to the repo root
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     from src.evaluation import bootstrap_mean, ci, load_config, load_scores, replace_rows, rng_for, select_models
 from src.evaluation.config import REPO_ROOT
 

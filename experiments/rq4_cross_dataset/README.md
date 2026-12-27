@@ -122,12 +122,12 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 
 The FPR analysis only notices compression if it pushes clips over the threshold. This analysis measures how far compression moves the detectors' raw scores, whether or not clips cross the threshold, so it still shows movement in OpenSLR 83.
 
-### `rq4_score_shift.py`
+### `exploratory/rq4_score_shift.py`
 
 ```
-python experiments/rq4_cross_dataset/rq4_score_shift.py --model aasist
-python experiments/rq4_cross_dataset/rq4_score_shift.py --model ssl
-python experiments/rq4_cross_dataset/rq4_score_shift.py --model all    # default
+python experiments/rq4_cross_dataset/exploratory/rq4_score_shift.py --model aasist
+python experiments/rq4_cross_dataset/exploratory/rq4_score_shift.py --model ssl
+python experiments/rq4_cross_dataset/exploratory/rq4_score_shift.py --model all    # default
 ```
 
 `--model` works as in the other scripts: a single-model run replaces only that model's rows. `--scores`, `--out` and `--config` point it at other files for testing. It doesn't use the thresholds.
@@ -153,7 +153,7 @@ No p-values or Holm correction: this is exploratory, and the CIs are what to rep
 | `shift_openslr83`, `shift_openslr83_ci_low`, `shift_openslr83_ci_high` | mean score shift in OpenSLR 83 and its 95% CI |
 | `diff_globe_minus_openslr83`, `diff_ci_low`, `diff_ci_high` | GLOBE shift minus OpenSLR 83 shift, and its 95% CI |
 
-Tests: `pytest experiments/rq4_cross_dataset`.
+Tests: `pytest experiments/rq4_cross_dataset/exploratory`.
 
 **Reading it:**
 

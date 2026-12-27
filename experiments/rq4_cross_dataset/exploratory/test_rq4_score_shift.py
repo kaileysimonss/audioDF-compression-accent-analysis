@@ -1,6 +1,6 @@
 """Checks for the exploratory RQ4 score-shift analysis, on toy data with hand-worked answers.
 
-Run from the repo root: pytest experiments/rq4_cross_dataset
+Run from the repo root: pytest experiments/rq4_cross_dataset/exploratory
 """
 
 import numpy as np
