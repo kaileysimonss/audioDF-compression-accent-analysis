@@ -15,7 +15,6 @@ RQ2 measures the **net** change in FPR. If compression makes some clips newly fl
 > [!IMPORTANT]
 > **To settle with the team** (details under "Decisions to confirm")
 > - **Speaker weighting:** this spec weights speakers equally, to match the main README. Confirm that, or report the simple share of clips as well.
-> - **Minimum group size:** still open from RQ1. It affects the per-accent rows.
 
 ## Inputs
 
@@ -118,4 +117,4 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 - **Groups with no flips.** If no clip flips, every bootstrap draw is 0 and the CI is (0, 0). That doesn't mean the true rate is exactly 0, especially in small groups. Report it with the number of speakers.
 - **Borderline clips.** A clip just below the threshold can flip after a tiny score change. The flip rate counts changed decisions, not how far the scores moved, so say this in the write-up.
 - **Thresholds stay fixed.** Do not recalibrate the threshold on compressed audio, as in RQ2.
-- **Minimum group size.** Use the same rule as RQ1.
+- **Minimum group size.** Decided, as in RQ1: accents with fewer than 10 speakers aren't reported (`reporting.min_speakers` in `configs/config.yaml`). This affects the per-accent rows.

@@ -1,6 +1,6 @@
 # RQ2: Does compression widen accent gaps?
 
-**Measure:** the change in FPR from original to compressed audio, in percentage points (pp), for each accent, compared with the change for the reference accent (US English).
+**Measure:** the change in FPR from original to compressed audio, in percentage points (pp), for each accent, compared with the change for the reference accent (US English in GLOBE, Southern England English in OpenSLR 83).
 
 For each accent, model and codec:
 
@@ -17,7 +17,7 @@ A positive `gap` means compression raised false flags for that accent more than 
 - Per-model thresholds from `results/tables/thresholds.csv`, written by `experiments/00_threshold_calibration/` (the same thresholds for every codec, set on original audio)
 - `configs/config.yaml` — seed, bootstrap settings
 
-Use **test-split rows only**, as in RQ1. US English test speakers are the reference. The US English validation speakers are excluded.
+Use **test-split rows only**, as in RQ1. US English test speakers are GLOBE's reference. The US English validation speakers are excluded.
 
 ## Scripts
 
@@ -70,13 +70,9 @@ Also takes `--model aasist | ssl | all` (default `all`). With one model, it plot
 
 **Output:** `results/figures/rq2_fpr_change_by_accent.png`
 
-## Decisions to confirm
+## Decisions
 
-- **OpenSLR 83 has no US English.** It only covers UK and Ireland English accents, so there is no US English reference within that dataset. Options:
-  1. Use a within-dataset reference for OpenSLR 83 (for example, Southern England English). This is a clean comparison within one dataset, but its reference differs from GLOBE's.
-  2. Compare OpenSLR 83 accents against GLOBE's US English change. This keeps one reference, but mixes dataset differences into the gap.
-
-  Option 1 is the safer one, with the `reference_accent` column making the choice visible. Agree on this before writing the script.
+- **OpenSLR 83 has no US English.** Decided: its reference is Southern England English (`reporting.reference_accent` in `configs/config.yaml`). This keeps the comparison within one dataset, but the reference differs from GLOBE's, which the `reference_accent` column shows.
 - **Thresholds stay fixed.** Do not recalibrate the threshold on compressed audio. The question is what happens to a detector set up for clean audio when it gets compressed audio.
 - **Minimum group size.** Use the same rule as RQ1.
 - **Multiple comparisons.** The table tests many accent × model × codec × dataset combinations, so a few uncorrected p-values will fall below 0.05 by chance. That's why `significant_holm` uses the Holm-corrected p-value. The CIs are not corrected, so a CI can exclude 0 while `significant_holm` is `False`. When writing up, lead with patterns that repeat across both models and both codecs rather than single significant rows.
