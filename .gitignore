@@ -8,6 +8,8 @@ data/**
 models/**
 !models/**/
 !models/**/.gitkeep
+# Cloned detector code (a nested git repo, which the folder rule above would let through)
+models/*/repo/
 
 # Python
 *.egg-info/

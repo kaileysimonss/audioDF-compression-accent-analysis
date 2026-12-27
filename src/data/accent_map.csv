@@ -1,0 +1,705 @@
+dataset,accent_raw,accent,accent_shared,note
+globe,United States English,us_english,,
+globe,England English,england_english,england_english,
+globe,"India and South Asia (India, Pakistan, Sri Lanka)",india_south_asia_english,,
+globe,Canadian English,canadian_english,,
+globe,Australian English,australian_english,,
+globe,"Southern African (South Africa, Zimbabwe, Namibia)",southern_african_english,,
+globe,Irish English,irish_english,irish_english,
+globe,Scottish English,scottish_english,scottish_english,
+globe,New Zealand English,new_zealand_english,,
+globe,Filipino,filipino_english,,
+globe,Hong Kong English,hong_kong_english,,
+globe,Malaysian English,malaysian_english,,
+globe,Singaporean English,singaporean_english,,
+globe,Welsh English,welsh_english,welsh_english,
+globe,"United States English,England English",,,dropped: more than one accent chosen
+globe,"West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad)",west_indies_bermuda_english,,
+globe,"United States English,Canadian English",,,dropped: more than one accent chosen
+globe,German,,,"dropped: own words only, no Common Voice accent chosen"
+globe,German English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English,India and South Asia (India, Pakistan, Sri Lanka)",,,dropped: more than one accent chosen
+globe,French,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Russian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English,Filipino",,,dropped: more than one accent chosen
+globe,"United States English,England English,India and South Asia (India, Pakistan, Sri Lanka)",,,dropped: more than one accent chosen
+globe,"United States English,Australian English",,,dropped: more than one accent chosen
+globe,"England English,India and South Asia (India, Pakistan, Sri Lanka)",,,dropped: more than one accent chosen
+globe,Brazilian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Dutch,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"England English,New Zealand English",,,dropped: more than one accent chosen
+globe,"United States English,Midwestern",us_english,,kept: detail within the chosen accent
+globe,Dutch English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,German Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Chinese,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"England English,yorkshire",england_english,england_english,kept: detail within the chosen accent
+globe,Finnish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"India and South Asia (India, Pakistan, Sri Lanka),bangladesh",india_south_asia_english,,kept: detail within the chosen accent
+globe,Latino,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Northern Irish English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Scottish English,Glaswegian",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,Swedish English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,french accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,polish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Eastern European English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"England English,Received Pronunciation",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Scottish English",,,dropped: more than one accent chosen
+globe,"England English,Southern African (South Africa, Zimbabwe, Namibia)",,,dropped: more than one accent chosen
+globe,Hungarian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Japanese English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Nigerian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Northern Irish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Slavic,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Turkish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Ukrainian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English,Californian",us_english,,kept: detail within the chosen accent
+globe,"United States English,German",,,dropped: mentions another accent or first language
+globe,"United States English,Midwestern United States English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Minnesotan",us_english,,kept: detail within the chosen accent
+globe,"United States English,New York English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Russian",,,dropped: mentions another accent or first language
+globe,"United States English,West Coast",us_english,,kept: detail within the chosen accent
+globe,"United States English,southern United States",us_english,,kept: detail within the chosen accent
+globe,"Australian English,Canadian English",,,dropped: more than one accent chosen
+globe,Austrian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Born in West Germany in 1966, lived in Toronto, Ontario from 1985 to 2004, now in Central America.",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Canadian English,Filipino",,,dropped: more than one accent chosen
+globe,"Canadian English,French",,,dropped: mentions another accent or first language
+globe,"Canadian English,India and South Asia (India, Pakistan, Sri Lanka)",,,dropped: more than one accent chosen
+globe,"Canadian English,Western Canada",canadian_english,,kept: detail within the chosen accent
+globe,Czech,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Eastern European,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"England English,British",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,East Anglian English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,London English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Luton,Dunstable",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,North of England,Lancashire,Mild scouse",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Northern England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Received Pronunciation,London Accent",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Singaporean English",,,dropped: more than one accent chosen
+globe,"England English,Welsh English",,,dropped: more than one accent chosen
+globe,"England English,male,southern UK",england_english,england_english,kept: detail within the chosen accent
+globe,"Filipino,Waray-waray dialect",filipino_english,,kept: detail within the chosen accent
+globe,French Canadian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Greek,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Icelandic,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Singaporean English",,,dropped: more than one accent chosen
+globe,Indonesian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Israeli,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Israeli English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Italian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kenyan,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Nepali,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Non native English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Northern Irish, English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Northern Irish,belfast",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Norwegian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Russian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Scottish English,Scottish English (West Coast),Scottish English (Ayrshire)",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,highland,east highland",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Slavic,polish,Foreign,Easter European",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Slovak,,,"dropped: own words only, no Common Voice accent chosen"
+globe,South African English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"South Atlantic (Falkland Islands, Saint Helena)",,,dropped: too few speakers
+globe,South Indian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Southern African (South Africa, Zimbabwe, Namibia),Xhosa,male,black",southern_african_english,,kept: detail within the chosen accent
+globe,Thai,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Thai English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English,Gay",us_english,,kept: detail within the chosen accent
+globe,"United States English,Malaysian English",,,dropped: more than one accent chosen
+globe,"United States English,Midwestern,African American ,Midwestern Wisconsin,Wisconsin",us_english,,kept: detail within the chosen accent
+globe,"United States English,Northeast US",us_english,,kept: detail within the chosen accent
+globe,"United States English,Philadelphia",us_english,,kept: detail within the chosen accent
+globe,"United States English,Slight Dutch accent",,,dropped: mentions another accent or first language
+globe,"United States English,Southern African (South Africa, Zimbabwe, Namibia)",,,dropped: more than one accent chosen
+globe,"United States English,Speech impediment,Rhotacism",,,dropped: mentions a speech or recording condition
+globe,"United States English,Turkish",,,dropped: mentions another accent or first language
+globe,"United States English,midwest",us_english,,kept: detail within the chosen accent
+globe,"United States English,portuguese",,,dropped: mentions another accent or first language
+globe,american,,,"dropped: own words only, no Common Voice accent chosen"
+globe,indonesia,,,"dropped: own words only, no Common Voice accent chosen"
+globe,nigeria english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"spanish native with a good level of proficiency in english,colombian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,2nd Language,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"2nd language, South African (first language Afrikaans)",,,"dropped: own words only, no Common Voice accent chosen"
+globe,A Savage Texas Gentleman,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"A bit country, not too far southern of a dialect, with obvious manners",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"A mix - A Thai native, non-native English speaker, initially educated under British system in Thailand then later educated in the US",,,"dropped: own words only, no Common Voice accent chosen"
+globe,A variety of Texan English with some German influence that has undergone the cot-caught merger,,,"dropped: own words only, no Common Voice accent chosen"
+globe,A'lo,,,"dropped: own words only, no Common Voice accent chosen"
+globe,African Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Afrikaans English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Alabama black American,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Algeria,Algerian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,American English with Swedish accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,American South East Georgia Dialect,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Arabic English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Argentina,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Argentine English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Argentinian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Australian English,East Africa (Uganda)",,,dropped: mentions another accent or first language
+globe,"Australian English,Educated Australian Accent",australian_english,,kept: detail within the chosen accent
+globe,"Australian English,England English",,,dropped: more than one accent chosen
+globe,"Australian English,England English,India and South Asia (India, Pakistan, Sri Lanka)",,,dropped: more than one accent chosen
+globe,"Australian English,England English,Japanese",,,dropped: more than one accent chosen
+globe,"Australian English,England English,New Zealand English",,,dropped: more than one accent chosen
+globe,"Australian English,General Australian",australian_english,,kept: detail within the chosen accent
+globe,"Australian English,Hong Kong English",,,dropped: more than one accent chosen
+globe,"Australian English,Hybrid United States and Australian",,,dropped: mentions another accent or first language
+globe,"Australian English,New Zealand English",,,dropped: more than one accent chosen
+globe,"Australian English,Russian,Ukrainian",,,dropped: mentions another accent or first language
+globe,"Australian English,Sydney - middle eastern seaboard Australian",australian_english,,kept: detail within the chosen accent
+globe,"Australian English,teenager",australian_english,,kept: detail within the chosen accent
+globe,Azerbaijani,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Balkan,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Bangladeshi,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Bangladeshi English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Bangladeshi,Bangladesh English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Bengali English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Blurpy,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Born and raised in Greece. English is a second language. I was taught British English but I think my accent has shifted to American English.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Brazilian,Latino",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Brazillian Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,British,,,"dropped: own words only, no Common Voice accent chosen"
+globe,British Americanized english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,British English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,British English / Received Pronunciation (RP),,,"dropped: own words only, no Common Voice accent chosen"
+globe,"British English,London English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,British accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"British with slightly Brazilian accent,British and slightly Brazilian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Brooklyn,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Bulgarian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,California,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Californian Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Canadian English,English Hungarian",,,dropped: mentions another accent or first language
+globe,"Canadian English,French Canadian",,,dropped: mentions another accent or first language
+globe,"Canadian English,German English",,,dropped: mentions another accent or first language
+globe,"Canadian English,Irish English",,,dropped: more than one accent chosen
+globe,"Canadian English,Kenyan English",,,dropped: mentions another accent or first language
+globe,"Canadian English,Lisp",,,dropped: mentions a speech or recording condition
+globe,"Canadian English,Ontario",canadian_english,,kept: detail within the chosen accent
+globe,"Canadian English,Pacific Northwest English",canadian_english,,kept: detail within the chosen accent
+globe,"Canadian English,SerpentX",canadian_english,,kept: detail within the chosen accent
+globe,"Canadian English,Swedish English",,,dropped: mentions another accent or first language
+globe,"Canadian English,Toronto English",canadian_english,,kept: detail within the chosen accent
+globe,"Canadian English,Welsh English",,,dropped: more than one accent chosen
+globe,Canadian Latino immigrant,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Caribbean Canadian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Catalan,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Central Scottish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Chichester,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Chinese English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Chinese accent of English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Chinglish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Colombian Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Colombian living in Brazil for 20 years,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Connecticut/Western Massachusetts,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Cretan_Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Croatian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Czech accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Danish English,Transatlantic",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Danish/British/American blend,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Deformato,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Dutch modern English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,East African Khoja,,,"dropped: own words only, no Common Voice accent chosen"
+globe,East Asian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,East Indian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,East London,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Eastern European English,bulgarian english",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Eastern European heavily influenced by the Greek clear pronounciation of vowels and consonants.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Egyptian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Egyptian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,England English with a touch of Canadian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"England English, I speak like a typical South East England, in a soft South London accent.",england_english,england_english,kept: detail within the chosen accent
+globe,"England English, north yorkshire",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Academic southern English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Bedford English,Cambridge English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Black Country,west midlands",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,British English,Manchester,Mancunian, Speech Impediment",,,dropped: mentions a speech or recording condition
+globe,"England English,British Indian",,,dropped: mentions another accent or first language
+globe,"England English,British,South England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Canadian English",,,dropped: more than one accent chosen
+globe,"England English,Dutch",,,dropped: mentions another accent or first language
+globe,"England English,Dutch English",,,dropped: mentions another accent or first language
+globe,"England English,East Anglian English,East Midlands English,Fenland English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,East Midland, United Kingdom",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Eastury English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Educated rural UK English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Educated,non regional",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Esturine, from the region around the Thames Estuary in England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Finnish",,,dropped: mentions another accent or first language
+globe,"England English,German English",,,dropped: mentions another accent or first language
+globe,"England English,Hong Kong English",,,dropped: more than one accent chosen
+globe,"England English,I speak like a typical South East England, South London accent",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,India and South Asia (India, Pakistan, Sri Lanka),Nepalese",,,dropped: more than one accent chosen
+globe,"England English,India and South Asia (India, Pakistan, Sri Lanka),Southern African (South Africa, Zimbabwe, Namibia)",,,dropped: more than one accent chosen
+globe,"England English,International Southern/London",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Irish English",,,dropped: more than one accent chosen
+globe,"England English,Israeli",,,dropped: mentions another accent or first language
+globe,"England English,Italian",,,dropped: mentions another accent or first language
+globe,"England English,Kent",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Lancashire, England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Liverpool English,Lancashire English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,London/Cockney Accent",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Malaysian English",,,dropped: more than one accent chosen
+globe,"England English,Mancunion",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Midatlantic",,,dropped: mentions another accent or first language
+globe,"England English,Middle-class London English accent with a very slight west-country twang",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Midlands English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,My accent in particular is regional - specifically Shropshire - identified in other parts of the UK as a West Midlands accent.",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Nigerian English",,,dropped: mentions another accent or first language
+globe,"England English,North-Western English after 40 years in Surrey",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Northern",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Northern English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Norwegian",,,dropped: mentions another accent or first language
+globe,"England English,Polish English",,,dropped: mentions another accent or first language
+globe,"England English,Porto des dels 3 anys aprenent anglès a l'escola i actualment m'estic preparant per a l'examen del B2.",,,dropped: mentions another accent or first language
+globe,"England English,RP",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Received English, tempered by 45 years living in the USA",,,dropped: mentions another accent or first language
+globe,"England English,Russian",,,dropped: mentions another accent or first language
+globe,"England English,Slightly lazy Midlands English ,Oxford English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Sore throat,Masculine",,,dropped: mentions a speech or recording condition
+globe,"England English,South London",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,South London and Essex",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Souther English, long-term resident in Scotland",,,dropped: mentions another accent or first language
+globe,"England English,Southern England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Southern England English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Southern England English with a subtle hint of Irish English.",,,dropped: mentions another accent or first language
+globe,"England English,Spanglish",,,dropped: mentions another accent or first language
+globe,"England English,Standard English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Suburban London",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Surrey accent, Southern English.",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Swedish",,,dropped: mentions another accent or first language
+globe,"England English,Very British",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Well spoken softly spoken Home Counties gay,gay male,softly spoken male,well spoken male",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,Western European non-native English",,,dropped: mentions another accent or first language
+globe,"England English,Yorkshire English",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,femalepublic school accent, quiet and under articualted finals",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,geordie",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,london,South England",england_english,england_english,kept: detail within the chosen accent
+globe,"England English,south German / Swiss accent",,,dropped: mentions another accent or first language
+globe,England West County,,,"dropped: own words only, no Common Voice accent chosen"
+globe,England non-native,,,"dropped: own words only, no Common Voice accent chosen"
+globe,English (Native Greek speaker),,,"dropped: own words only, no Common Voice accent chosen"
+globe,English (UK),,,"dropped: own words only, no Common Voice accent chosen"
+globe,English County Durham,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"English Cumbrian,English Northern",,,"dropped: own words only, no Common Voice accent chosen"
+globe,English Ghanaian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,English Russia,,,"dropped: own words only, no Common Voice accent chosen"
+globe,English as second language (russian as first),,,"dropped: own words only, no Common Voice accent chosen"
+globe,English north of England,,,"dropped: own words only, no Common Voice accent chosen"
+globe,English with Swiss german accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,English with a French accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,European,,,"dropped: own words only, no Common Voice accent chosen"
+globe,European English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"European English,French,Romanian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,European accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"European,Dutch,Adjustable",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"European,German,Non-native,Foreign",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"European,eastern europe,pronounced r's,heavy consonants",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Filipino English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Filipino,Bisaya",filipino_english,,kept: detail within the chosen accent
+globe,"Foreign,Finnish foreign accent",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"France English,Germany English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,French speaking english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Generic European,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Georgian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"German Accent,Non-native",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"German English,German native speaker",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"German English,I am German and speak English as learned at school",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"German English,Sick",,,"dropped: own words only, no Common Voice accent chosen"
+globe,German native,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"German,south-west German,South German accent,Alemannic German Accent",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Ghanaian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Ghanaian english Accent,african regular reader",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Haitian Creole,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Hispanic,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Hispanic/Latino,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Hong Kong English,Scottish English",,,dropped: more than one accent chosen
+globe,Hungarian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Hunglish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Hybrid Indian/Australian/American,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"I am ,Kenyan influenced by British english",,,"dropped: own words only, no Common Voice accent chosen"
+globe,I am Spanish but I lived in France for 14 years which changed even my Spanish accent. So I have also a French language influence from,,,"dropped: own words only, no Common Voice accent chosen"
+globe,I have a London/Esssex UK accent.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,I have a mild Brooklyn accent.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,I have none that I can tell.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,I speak as if I am there.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"I was born in England and have lived in Australia, Canada and France.",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Bangladeshi English",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Basic",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Bengali English",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),I think mine accent is influenced by Indian Accent ,Yes Please.",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Indian English",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),Indian with a tinge of an RP accent",,,dropped: mentions another accent or first language
+globe,"India and South Asia (India, Pakistan, Sri Lanka),International Indian Accent",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),South India,Kannadiga",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),South Indian",india_south_asia_english,,kept: detail within the chosen accent
+globe,"India and South Asia (India, Pakistan, Sri Lanka),West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad)",,,dropped: more than one accent chosen
+globe,"India and South Asia (India, Pakistan, Sri Lanka),try to maintain originality",india_south_asia_english,,kept: detail within the chosen accent
+globe,Indonesian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Indonesian,indonesia",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Irish English,Northern Irish English,belfast",irish_english,irish_english,kept: detail within the chosen accent
+globe,Israeli accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Israeli's accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Israeli-USA-MIX,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Israeli-russian-mixed english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Italian accent from Northern Italy (Milan),,,"dropped: own words only, no Common Voice accent chosen"
+globe,Italian/US-English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Japan English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kazakhstan English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Kenyan ,East African",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kenyan English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kenyan English accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kenyan accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Kiwi,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Korean,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Korean American,Korean American English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,L2,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latin American accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latin American accent influenced by American English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latin English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latinamerican,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latvian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Latvian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Lebanese accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Lithuanian,Non-native",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Liverpudlian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"London, England",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Malaysian English,Indonesian English",,,dropped: mentions another accent or first language
+globe,"Malaysian English,Singaporean English",,,dropped: more than one accent chosen
+globe,"Manchester, English English, Mancunian, British English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Mandarin English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Mid Atlantic United States - Philadelphia Suburbs,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Midatlantic,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Midwestern,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Mild Northern England English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Mix of american and british accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Mixed accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Nasal,Belgian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Native Lithuanian English Speaker,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Nepalese,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Nepali,Nepali American,Nepali English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,New Jerseyan,,,"dropped: own words only, no Common Voice accent chosen"
+globe,New York City,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Nigerian ,West African",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Non Native - French speaker,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Non native,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Non native speaker from France,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Non native speaker,German English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Non-native,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Non-native,Spanish,Foreign",,,"dropped: own words only, no Common Voice accent chosen"
+globe,North Africa,,,"dropped: own words only, no Common Voice accent chosen"
+globe,North African,,,"dropped: own words only, no Common Voice accent chosen"
+globe,North European English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,North Wales 1st language Welsh English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Northern Africa Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Northern English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Northern English,yorkshire",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Northern Irish,Norwegian,yorkshire",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Northern Irish,culchie",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Northumbrian British English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Not bad,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Nottinghamshire,East Midlands",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Of Afrikan Kenyan descent with some American influence,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Perceived pronunciation English with no accent,None",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Persian,Iranian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Personal idiolect,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Polish English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Polish/Nordic English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Queenslandish, lived with my grandfather for a time who has a mix between the australian and an english accent.",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Rhode Island New England Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Romanian,Eastern European",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Russian Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Russian,East Ukrainian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Russian,I don't know,Kazakh",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Russian,Slavic",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Russian,Slavic,Cyrilic",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Russian,Slavic,Ukrainian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Scottish English,Cowdengelly",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,Dundonian Scottish",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,I have stayed in the Scottish Borders all my life.",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,Renfrewshire. Scotland",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,Scottish",scottish_english,scottish_english,kept: detail within the chosen accent
+globe,"Scottish English,spanish english",,,dropped: mentions another accent or first language
+globe,Second tongue,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Slavic English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Slavic,polish",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Slavic,polish,East European",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Slight spanish accent when speaking english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,South African  English accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,South African English Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,South America,,,"dropped: own words only, no Common Voice accent chosen"
+globe,South Australia,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"South Dublin English,Dublin South English",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Southern African (South Africa, Zimbabwe, Namibia),Durban",southern_african_english,,kept: detail within the chosen accent
+globe,"Southern African (South Africa, Zimbabwe, Namibia),My accent is influenced by the phones of all letters within a sentence.",southern_african_english,,kept: detail within the chosen accent
+globe,"Southern African (South Africa, Zimbabwe, Namibia),South African accent",southern_african_english,,kept: detail within the chosen accent
+globe,Southern Californian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Southern Texas Spanish American,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Southern counties English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Southern drawl,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Spanish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Spanish bilingual,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Spanish influenced,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Strong Russian accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Sunderland English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Swedish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Swedish accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Swiss English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Tatar English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Third Culture Kid / South American English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Tibetan American,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Tinged with southern accent,Midwestern United States - Chicago",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Transnational englishes blend,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Trinidad and Tobago,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Tunisian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Turkish Accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Turkmen,,,"dropped: own words only, no Common Voice accent chosen"
+globe,U.K. English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,UK south coast,,,"dropped: own words only, no Common Voice accent chosen"
+globe,United States English combined with European English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English with slight vocal tremor and high-pitched ""hoarse"" voice.",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"United States English,A midwestern accent, specific to the St. Louis area.",us_english,,kept: detail within the chosen accent
+globe,"United States English,According to APTIS, I've got a C1 level",,,dropped: mentions another accent or first language
+globe,"United States English,American Midwest",us_english,,kept: detail within the chosen accent
+globe,"United States English,American Midwestern",us_english,,kept: detail within the chosen accent
+globe,"United States English,American english with austrian accent",,,dropped: mentions another accent or first language
+globe,"United States English,Appalachian English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Asian-American English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Australian English,England English,Canadian English,Hong Kong English,Greek-made,gaming-english",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,England English,India and South Asia (India, Pakistan, Sri Lanka),New Zealand English,international,Slovak",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,England English,Irish English",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,England English,Irish English,Scottish English,Welsh English",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,England English,New Zealand English,Welsh English,Mixed-Accent English",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,International English",,,dropped: more than one accent chosen
+globe,"United States English,Australian English,United Kingdom English",,,dropped: more than one accent chosen
+globe,"United States English,Born and lived in eastern VA for 8 years. Then lived in southern CA for 13 years.  Lived in MD, NC, WA, HI  for 1-3 years each.  Spent 30 years in Washington DC area and 17 years in Northern KY/Cincinnati OH area",us_english,,kept: detail within the chosen accent
+globe,"United States English,Boston,Like a Kennedy",us_english,,kept: detail within the chosen accent
+globe,"United States English,Brazilian,latin",,,dropped: mentions another accent or first language
+globe,"United States English,British English",,,dropped: mentions another accent or first language
+globe,"United States English,CARIBBEAN AND BRITISH MIXED WITH SOME NEW YORK ACCENTS",,,dropped: mentions another accent or first language
+globe,"United States English,California",us_english,,kept: detail within the chosen accent
+globe,"United States English,California English",us_english,,kept: detail within the chosen accent
+globe,"United States English,California English,Southern US English",us_english,,kept: detail within the chosen accent
+globe,"United States English,California,30 year old adult male",us_english,,kept: detail within the chosen accent
+globe,"United States English,California,Transgender",us_english,,kept: detail within the chosen accent
+globe,"United States English,California,Valley",us_english,,kept: detail within the chosen accent
+globe,"United States English,Californian Accent",us_english,,kept: detail within the chosen accent
+globe,"United States English,Canadian English,Indo-Canadian English",,,dropped: more than one accent chosen
+globe,"United States English,Canadian English,international",,,dropped: more than one accent chosen
+globe,"United States English,Canadian English,slight Brooklyn Accent",,,dropped: more than one accent chosen
+globe,"United States English,Central American",,,dropped: mentions another accent or first language
+globe,"United States English,Central New York accent",us_english,,kept: detail within the chosen accent
+globe,"United States English,Chicago",us_english,,kept: detail within the chosen accent
+globe,"United States English,Chicago/Midwestern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Chicano English,""Valley Girl"" English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Coastal Elite English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Colombia",,,dropped: mentions another accent or first language
+globe,"United States English,Colorado",us_english,,kept: detail within the chosen accent
+globe,"United States English,Cool",us_english,,kept: detail within the chosen accent
+globe,"United States English,Danish",,,dropped: mentions another accent or first language
+globe,"United States English,Deep South US",us_english,,kept: detail within the chosen accent
+globe,"United States English,Delaware Valley, Pennsylvania",us_english,,kept: detail within the chosen accent
+globe,"United States English,Dutch",,,dropped: mentions another accent or first language
+globe,"United States English,Dutch English",,,dropped: mentions another accent or first language
+globe,"United States English,East Texas,Texan",us_english,,kept: detail within the chosen accent
+globe,"United States English,Eastern United States",us_english,,kept: detail within the chosen accent
+globe,"United States English,England English,Brazilian Accent,EFL",,,dropped: more than one accent chosen
+globe,"United States English,England English,Canadian English",,,dropped: more than one accent chosen
+globe,"United States English,England English,English with Polish accent,Slavic English",,,dropped: more than one accent chosen
+globe,"United States English,England English,Hong Kong English",,,dropped: more than one accent chosen
+globe,"United States English,England English,Irish English",,,dropped: more than one accent chosen
+globe,"United States English,England English,Irish English,Scottish English",,,dropped: more than one accent chosen
+globe,"United States English,England English,Irish English,Scottish English,Danish English",,,dropped: more than one accent chosen
+globe,"United States English,England English,Israeli,Faroe islands",,,dropped: more than one accent chosen
+globe,"United States English,England English,Mid-atlantic",,,dropped: more than one accent chosen
+globe,"United States English,England English,Scottish English,West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad)",,,dropped: more than one accent chosen
+globe,"United States English,England English,Transatlantic English",,,dropped: more than one accent chosen
+globe,"United States English,English Second Language",,,dropped: mentions another accent or first language
+globe,"United States English,Floridian",us_english,,kept: detail within the chosen accent
+globe,"United States English,Foreign accent",,,dropped: mentions another accent or first language
+globe,"United States English,Foreigner English",,,dropped: mentions another accent or first language
+globe,"United States English,German Accent",,,dropped: mentions another accent or first language
+globe,"United States English,German,Russian",,,dropped: mentions another accent or first language
+globe,"United States English,Hmong-American",us_english,,kept: detail within the chosen accent
+globe,"United States English,Hong Kong English",,,dropped: more than one accent chosen
+globe,"United States English,Hong Kong English,Singaporean English",,,dropped: more than one accent chosen
+globe,"United States English,Hungarian English (English spoken by a Hungarian national)",,,dropped: mentions another accent or first language
+globe,"United States English,I have what I would call a plain old American voice. I'm from Las Vegas where local",us_english,,kept: detail within the chosen accent
+globe,"United States English,I personally don't hear it but if present I would attribute to English being my second language,",,,dropped: mentions another accent or first language
+globe,"United States English,I personally don't hear it but if present I would attribute to English being my second language, ,Spanish was my first",,,dropped: mentions another accent or first language
+globe,"United States English,Influenced by living in Maine and Ohio, but I actively tried to drop the Maine accent when I was young.",us_english,,kept: detail within the chosen accent
+globe,"United States English,Irish English",,,dropped: more than one accent chosen
+globe,"United States English,Israeli accent",,,dropped: mentions another accent or first language
+globe,"United States English,Italian",,,dropped: mentions another accent or first language
+globe,"United States English,Kentucky united states accent,southern usa",us_english,,kept: detail within the chosen accent
+globe,"United States English,Kenyan English",,,dropped: mentions another accent or first language
+globe,"United States English,Latin America",,,dropped: mentions another accent or first language
+globe,"United States English,Latvian",,,dropped: mentions another accent or first language
+globe,"United States English,Maine",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mid Atlantic",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mid Atlantica ,African American Vernacular",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mid-Atlantic United States English,Philadelphia, Pennsylvania, United States English,Philadelphia Style United States English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mid-atlantic",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mid-west United States English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwest American",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwest US",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwest US... With some Canadian slang.",,,dropped: mentions another accent or first language
+globe,"United States English,Midwest USA speech blended with South Texas USA speech",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwest United States",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern Rural",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern States (Michigan)",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern US English (United States)",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern USA",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern,Chicago ,Gen Z",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern,Low,Demure",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern,Michigan",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern,Minnesotan",us_english,,kept: detail within the chosen accent
+globe,"United States English,Midwestern,a little stuffed up",,,dropped: mentions a speech or recording condition
+globe,"United States English,Midwestern,ohio",us_english,,kept: detail within the chosen accent
+globe,"United States English,Minnesotan English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Mix of voices",us_english,,kept: detail within the chosen accent
+globe,"United States English,Neutral,Pennsylvanian",us_english,,kept: detail within the chosen accent
+globe,"United States English,New Yorker",us_english,,kept: detail within the chosen accent
+globe,"United States English,New Zealand English",,,dropped: more than one accent chosen
+globe,"United States English,Non-native",,,dropped: mentions another accent or first language
+globe,"United States English,North Indiana",us_english,,kept: detail within the chosen accent
+globe,"United States English,Northern,Urban",us_english,,kept: detail within the chosen accent
+globe,"United States English,Okie",us_english,,kept: detail within the chosen accent
+globe,"United States English,Pacific North West United States",us_english,,kept: detail within the chosen accent
+globe,"United States English,Pacific Northwest",us_english,,kept: detail within the chosen accent
+globe,"United States English,Pacific Northwest English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Pennsylvanian",us_english,,kept: detail within the chosen accent
+globe,"United States English,Pittsburgh PA",us_english,,kept: detail within the chosen accent
+globe,"United States English,Ponglish",,,dropped: mentions another accent or first language
+globe,"United States English,Puerto Rican,Latin American English,Florida,New York,Long Island,Savannah, Georgia",,,dropped: mentions another accent or first language
+globe,"United States English,Rhode Island,Massachusetts,Northeastern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Russian English Accent",,,dropped: mentions another accent or first language
+globe,"United States English,Sacramento",us_english,,kept: detail within the chosen accent
+globe,"United States English,Scandinavian",,,dropped: mentions another accent or first language
+globe,"United States English,Silicon Valley Native",us_english,,kept: detail within the chosen accent
+globe,"United States English,Singaporean English",,,dropped: more than one accent chosen
+globe,"United States English,Slavic",,,dropped: mentions another accent or first language
+globe,"United States English,Slight English Ring",,,dropped: mentions another accent or first language
+globe,"United States English,Slight Latino accent, immigrant",,,dropped: mentions another accent or first language
+globe,"United States English,Slight lisp",,,dropped: mentions a speech or recording condition
+globe,"United States English,Slovenian",,,dropped: mentions another accent or first language
+globe,"United States English,Some time spent in Scotland, mostly affecting inflection, I think",,,dropped: mentions another accent or first language
+globe,"United States English,South Atlantic (Falkland Islands, Saint Helena)",,,dropped: more than one accent chosen
+globe,"United States English,South Texas,Slightly effeminate,Conversational",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern Appalachian English,Southern United States English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern Californian",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern Californian English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern New England English (Boston, Worcester, Lowell Area)",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern Ohio English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern Texas Accent",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern United States English,Lightly Southern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Southern with a stutter",,,dropped: mentions a speech or recording condition
+globe,"United States English,Southwestern United States English",us_english,,kept: detail within the chosen accent
+globe,"United States English,Spanish,Very sexy ,Very good,I sound professional",,,dropped: mentions another accent or first language
+globe,"United States English,Speech impediment",,,dropped: mentions a speech or recording condition
+globe,"United States English,Spoke Chinese when little,90% Pennsylvanian accent, 10% Chinese accent",,,dropped: mentions another accent or first language
+globe,"United States English,Swedish",,,dropped: mentions another accent or first language
+globe,"United States English,Texas",us_english,,kept: detail within the chosen accent
+globe,"United States English,Tinged with southern accent,Midwestern United States - Chicago",us_english,,kept: detail within the chosen accent
+globe,"United States English,Transatlantic English",,,dropped: mentions another accent or first language
+globe,"United States English,Transfemale - US English,Transgender Woman - US English",us_english,,kept: detail within the chosen accent
+globe,"United States English,US midwestern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Unite States Midwest",us_english,,kept: detail within the chosen accent
+globe,"United States English,United States English Pacific Northwest",us_english,,kept: detail within the chosen accent
+globe,"United States English,United States English. people say I sound like a surffer dude.",us_english,,kept: detail within the chosen accent
+globe,"United States English,United States, west coast English",us_english,,kept: detail within the chosen accent
+globe,"United States English,United States-West Coast-Alaska,United States-Midwestern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Upper Midwestern",us_english,,kept: detail within the chosen accent
+globe,"United States English,Upstate New York",us_english,,kept: detail within the chosen accent
+globe,"United States English,Variable",us_english,,kept: detail within the chosen accent
+globe,"United States English,Washington State",us_english,,kept: detail within the chosen accent
+globe,"United States English,West Coast,Oregonian ,generic white guy",us_english,,kept: detail within the chosen accent
+globe,"United States English,Western New England English",us_english,,kept: detail within the chosen accent
+globe,"United States English,a combination of Michigan and New England",us_english,,kept: detail within the chosen accent
+globe,"United States English,cajun",us_english,,kept: detail within the chosen accent
+globe,"United States English,country",us_english,,kept: detail within the chosen accent
+globe,"United States English,country,midwesterern",us_english,,kept: detail within the chosen accent
+globe,"United States English,i have some pronunciation issues because of oral surgery and a hidden southern accent",,,dropped: mentions a speech or recording condition
+globe,"United States English,kentucky",us_english,,kept: detail within the chosen accent
+globe,"United States English,learnt from Spanish",,,dropped: mentions another accent or first language
+globe,"United States English,little bit classy little bit sassy and add some city.....thats me",us_english,,kept: detail within the chosen accent
+globe,"United States English,little latino,second language",,,dropped: mentions another accent or first language
+globe,"United States English,mid-west with speach and mind problems from MS,Mid western with a little Southern, with speach problems related to MS.",,,dropped: mentions a speech or recording condition
+globe,"United States English,midwest,Chicago",us_english,,kept: detail within the chosen accent
+globe,"United States English,midwestern Missourian drawl",us_english,,kept: detail within the chosen accent
+globe,"United States English,midwestern US",us_english,,kept: detail within the chosen accent
+globe,"United States English,midwestern united states",us_english,,kept: detail within the chosen accent
+globe,"United States English,new england/east coast",us_english,,kept: detail within the chosen accent
+globe,"United States English,pin/pen merger",us_english,,kept: detail within the chosen accent
+globe,"United States English,plain,southern draw,west coast surfer dude",us_english,,kept: detail within the chosen accent
+globe,"United States English,serbian",,,dropped: mentions another accent or first language
+globe,"United States English,southern United States,New Orleans dialect",us_english,,kept: detail within the chosen accent
+globe,"United States English,southern draw",us_english,,kept: detail within the chosen accent
+globe,"United States English,southern midwest hippie english,grateful deadhead",us_english,,kept: detail within the chosen accent
+globe,"United States English,southern, formal, sultry",us_english,,kept: detail within the chosen accent
+globe,"United States English,thicc southern drawl",us_english,,kept: detail within the chosen accent
+globe,"United States English,vietnamese accent",,,dropped: mentions another accent or first language
+globe,Vietnam,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Welsh English,Shropshire",,,dropped: mentions another accent or first language
+globe,"Welsh English,south east wales",welsh_english,welsh_english,kept: detail within the chosen accent
+globe,West African,,,"dropped: own words only, no Common Voice accent chosen"
+globe,West Coast American English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,West Indian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"West Indies and Bermuda (Bahamas, Bermuda, Jamaica, Trinidad),Patois",west_indies_bermuda_english,,kept: detail within the chosen accent
+globe,Western Europe,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Wise Canadian English,,,"dropped: own words only, no Common Voice accent chosen"
+globe,With heavy Cantonese accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,Yoruba,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"bulgarian english,non-native speaker",,,"dropped: own words only, no Common Voice accent chosen"
+globe,cajun french,,,"dropped: own words only, no Common Voice accent chosen"
+globe,chicago italian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,chilean non native english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,chinese accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,colombian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"england,london,academic",,,"dropped: own words only, no Common Voice accent chosen"
+globe,european 2nd language english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,flemish,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"fluent,European,ESL",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"french accent,French mid level accent",,,"dropped: own words only, no Common Voice accent chosen"
+globe,french english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,french-origins english,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"geordie ,England Northern",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"hello my friend,i love you,hey you are you ok ,ho are you,yes i am",,,"dropped: own words only, no Common Voice accent chosen"
+globe,indian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"indian,Neutral,slow",,,"dropped: own words only, no Common Voice accent chosen"
+globe,international,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"international school,Indonesian",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"kenyan, and english",,,"dropped: own words only, no Common Voice accent chosen"
+globe,light french accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,mexican accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,midwestern united states,,,"dropped: own words only, no Common Voice accent chosen"
+globe,minor french accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"mix of american and british ,native polish",,,"dropped: own words only, no Common Voice accent chosen"
+globe,mongolian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,mostly American with some British and Australian inflections,,,"dropped: own words only, no Common Voice accent chosen"
+globe,nigerian accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,non native French speaker,,,"dropped: own words only, no Common Voice accent chosen"
+globe,northen united states,,,"dropped: own words only, no Common Voice accent chosen"
+globe,northern cali,,,"dropped: own words only, no Common Voice accent chosen"
+globe,not a native speaker,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"not native English, originally French native language",,,"dropped: own words only, no Common Voice accent chosen"
+globe,polish accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,serbian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"slavic accent,Russian Accent",,,"dropped: own words only, no Common Voice accent chosen"
+globe,slightly slurred due to age and alcohol consumption.,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"slighty Southern affected by decades in the Midwest, 4 years in Spain and Germany, speak some German, Spanish, Polish. Have lived in nine states.",,,"dropped: own words only, no Common Voice accent chosen"
+globe,"southeastern U.S. with some Mississippi, Virginia, Rhode Island, and coastal South",,,"dropped: own words only, no Common Voice accent chosen"
+globe,strong Latvian accent,,,"dropped: own words only, no Common Voice accent chosen"
+globe,urban Hibernian,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"very slight Russian accent,Standard American English,Boston influence",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Выраженный украинский акцент,,,"dropped: own words only, no Common Voice accent chosen"
+globe,"Немного русский акцент произношения, съедание слов",,,"dropped: own words only, no Common Voice accent chosen"
+globe,Русский,,,"dropped: own words only, no Common Voice accent chosen"
+openslr83,southern_english,southern_england_english,england_english,
+openslr83,northern_english,northern_england_english,england_english,
+openslr83,welsh_english,welsh_english,welsh_english,
+openslr83,scottish_english,scottish_english,scottish_english,
+openslr83,midlands_english,midlands_england_english,england_english,
+openslr83,irish_english,irish_english,irish_english,
