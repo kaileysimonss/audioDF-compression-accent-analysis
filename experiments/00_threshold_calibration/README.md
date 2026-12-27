@@ -13,7 +13,7 @@ If each accent got its own threshold at 5% FPR, every accent would come out at a
 - `results/scores/` — the shared scores table, using only rows with `split == validation` and `codec == original`
 - `configs/config.yaml` — `models`, `threshold.target_fpr`, `seed`
 
-The validation rows should be the 20% of GLOBE US English speakers set aside in `data/interim/`. Check this at the start of the script: it should stop with an error if any validation row comes from another dataset, another accent or a compressed codec.
+The validation rows should be the 20% of GLOBE US English speakers set aside in `data/interim/`. The script checks this at the start and stops with an error if any validation row comes from another dataset or accent, or if any speaker appears in both validation and test. (Validation clips also have compressed versions in the scores table, because `src/codecs` processes every clip; the script simply uses only the original rows.)
 
 ## Scripts
 
@@ -30,6 +30,8 @@ python experiments/00_threshold_calibration/calibrate_thresholds.py --model all 
 - `--model all` (or leaving `--model` out) runs every model listed under `models` in `configs/config.yaml`.
 - Any other value must be one of the names in that list, or the script stops with an error.
 - If a new detector is added later, add its name to `models` in the config. Nothing in the script should change.
+- `--scores` and `--out` point the script at a different scores file and output table. Use them to test on a made-up scores file without touching `results/`.
+- It warns if a model has fewer than 20 validation speakers, since the threshold would be unstable.
 
 For each selected model:
 
