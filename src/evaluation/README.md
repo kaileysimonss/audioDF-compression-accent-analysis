@@ -46,6 +46,17 @@ The names below are a suggested layout. What matters is that each calculation ex
 
 **Threshold definition** (the precise version of what `experiments/00_threshold_calibration/` describes): give each clip the weight `1 / (number of speakers × that speaker's clip count)`, so the weights sum to 1 and each speaker's clips together weigh the same. The speaker-weighted FPR at a cutoff `t` is then the total weight of clips with `score >= t`. The threshold is the **smallest observed score `t` whose speaker-weighted FPR is at most `target_fpr`**. This keeps the validation FPR at or just under 5%, never over. Handle ties by treating clips with equal scores as one group. Compare against the target with a small tolerance (for example `fpr <= target_fpr + 1e-9`), because summed weights like 20 × 1/20 don't always come out exactly equal to 0.05 in floating point. If even the single highest score is above the target on its own (possible with very few validation speakers), the function returns a value just above the highest score, so nothing is flagged, and prints a warning.
 
+### `groups.py`
+
+| Function | Does |
+| --- | --- |
+| `reportable_groups(df, min_speakers, group_col="accent") -> (DataFrame, dict)` | Drops each dataset's groups with fewer than `min_speakers` speakers, and returns the dropped ones with their counts. For RQ4, pass `group_col="accent_shared"`; a group must also be left in both datasets. |
+| `reference_accents(df, config) -> dict[str, str]` | Each dataset's reference accent, from `reporting.reference_accent`. Raises an error if it has no rows. |
+
+### `plotting.py`
+
+Accent, model and codec names for figures, and the dot-and-CI panel (`draw_panel`, `row_layout`, `add_key`) that the RQ1 and RQ2 figures share. Not imported by `src.evaluation` itself, so scripts that don't plot don't need matplotlib.
+
 ### `bootstrap.py`
 
 Because speaker-weighted FPR is the mean of per-speaker rates, resampling speakers means resampling the values from `speaker_rates`. That keeps the bootstrap simple and fast.
@@ -88,4 +99,4 @@ These functions decide every number in the paper, so check them on toy data wher
 
 ## Decisions
 
-- **Minimum group size.** Decided: 10 speakers, in `configs/config.yaml` as `reporting.min_speakers`. A helper that applies it still has to be added here, so RQ1–RQ4 leave out the same groups.
+- **Minimum group size.** Decided: 10 speakers, in `configs/config.yaml` as `reporting.min_speakers`. `reportable_groups` applies it, so RQ1–RQ4 leave out the same groups.
