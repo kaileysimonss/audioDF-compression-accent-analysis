@@ -206,3 +206,30 @@ def test_replace_rows(tmp_path):
     assert pd.read_csv(path).shape == (2, 2)
     with pytest.raises(ValueError):  # new rows outside the key would duplicate rows
         replace_rows(path, pd.DataFrame({"model": ["aasist"], "x": [0]}), {"model": ["ssl"]})
+
+
+# --- groups ---------------------------------------------------------------
+
+def test_reportable_groups_counts_speakers_per_dataset():
+    from src.evaluation import reportable_groups
+
+    df = pd.DataFrame({
+        "dataset": ["globe"] * 3 + ["openslr83"] * 3,
+        "accent": ["scottish"] * 6,
+        "speaker_id": ["a", "b", "b", "c", "c", "c"],  # 2 speakers in GLOBE, 1 (with 3 clips) in OpenSLR 83
+    })
+    kept, dropped = reportable_groups(df, 2)
+    assert set(kept["dataset"]) == {"globe"} and len(kept) == 3
+    assert dropped == {("openslr83", "scottish"): 1}
+
+
+def test_reference_accents_needs_a_reportable_reference():
+    from src.evaluation import reference_accents
+
+    config = {"reporting": {"reference_accent": {"globe": "us"}}}
+    df = pd.DataFrame({"dataset": ["globe"], "accent": ["us"]})
+    assert reference_accents(df, config) == {"globe": "us"}
+    with pytest.raises(ValueError, match="no reportable speakers"):
+        reference_accents(df.assign(accent="scottish"), config)
+    with pytest.raises(ValueError, match="No reporting.reference_accent"):
+        reference_accents(df.assign(dataset="openslr83"), config)

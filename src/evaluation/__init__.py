@@ -12,6 +12,7 @@ from .fpr import (
     speaker_weighted_fpr,
 )
 from .data_io import load_scores, load_thresholds, replace_rows
+from .groups import reference_accents, reportable_groups
 from .multiple_testing import add_corrections
 
 __all__ = [
@@ -25,7 +26,9 @@ __all__ = [
     "load_config",
     "load_scores",
     "load_thresholds",
+    "reference_accents",
     "replace_rows",
+    "reportable_groups",
     "rng_for",
     "select_models",
     "speaker_changes",
