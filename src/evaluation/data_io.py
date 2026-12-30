@@ -94,7 +94,8 @@ def replace_rows(
         match = pd.Series(True, index=existing.index)
         for col, values in key.items():
             match &= existing[col].isin(values)
-        merged = pd.concat([existing[~match], new_rows], ignore_index=True)
+        kept = existing[~match]
+        merged = pd.concat([kept, new_rows], ignore_index=True) if len(kept) else new_rows.copy()
     else:
         merged = new_rows.copy()
 

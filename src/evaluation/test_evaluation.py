@@ -16,6 +16,7 @@ from src.evaluation import (
     rng_for,
     select_models,
     speaker_changes,
+    speaker_flip_rates,
     speaker_rates,
     speaker_weighted_fpr,
 )
@@ -139,6 +140,45 @@ def test_speaker_changes():
     # No compressed rows at all.
     with pytest.raises(ValueError):
         speaker_changes(df[df["codec"] == "original"], "g711")
+
+
+def flip_example():
+    """The worked example from experiments/rq3_clip_flips/README.md."""
+    clips = {"A": ["a1", "a2", "a3", "a4"], "B": ["b1"], "C": ["c1"]}
+    flagged_original = {"a4", "c1"}
+    flagged_compressed = {"a1", "b1", "c1"}
+    rows = []
+    for speaker, ids in clips.items():
+        for clip in ids:
+            rows.append(dict(speaker_id=speaker, clip_id=clip, model="aasist", codec="original",
+                             flagged=clip in flagged_original))
+            rows.append(dict(speaker_id=speaker, clip_id=clip, model="aasist", codec="g711",
+                             flagged=clip in flagged_compressed))
+    return pd.DataFrame(rows)
+
+
+def test_speaker_flip_rates():
+    df = flip_example()
+    rates = speaker_flip_rates(df, "g711")
+    assert list(rates.index) == ["A", "B"]  # C has no accepted clips: left out, not 0
+    assert rates["A"] == pytest.approx(1 / 3) and rates["B"] == pytest.approx(1.0)
+    assert rates.mean() == pytest.approx(2 / 3)
+    # Newly flagged minus newly accepted, over all three speakers, equals fpr_change.
+    newly_flagged = (1 / 4 + 1 + 0) / 3
+    newly_accepted = (1 / 4 + 0 + 0) / 3
+    assert newly_flagged == pytest.approx(0.41667, abs=1e-5) and newly_accepted == pytest.approx(0.08333, abs=1e-5)
+    assert fpr_change(df, "g711") == pytest.approx(newly_flagged - newly_accepted)
+
+
+def test_speaker_flip_rates_refuses_mismatched_clips():
+    df = flip_example()
+    missing = df[~((df["clip_id"] == "a2") & (df["codec"] == "g711"))]
+    with pytest.raises(ValueError, match="same clips"):
+        speaker_flip_rates(missing, "g711")
+    with pytest.raises(ValueError, match="more than once"):
+        speaker_flip_rates(pd.concat([df, df.head(1)]), "g711")
+    with pytest.raises(ValueError, match="no 'g711'"):
+        speaker_flip_rates(df[df["codec"] == "original"], "g711")
 
 
 def test_corrections_skip_reference_rows():

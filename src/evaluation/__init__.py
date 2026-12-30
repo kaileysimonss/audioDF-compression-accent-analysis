@@ -7,6 +7,7 @@ from .fpr import (
     flag_clips,
     fpr_change,
     speaker_changes,
+    speaker_flip_rates,
     speaker_rates,
     speaker_weighted_fpr,
 )
@@ -28,6 +29,7 @@ __all__ = [
     "rng_for",
     "select_models",
     "speaker_changes",
+    "speaker_flip_rates",
     "speaker_rates",
     "speaker_weighted_fpr",
 ]

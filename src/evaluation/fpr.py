@@ -88,6 +88,54 @@ def fpr_change(df: pd.DataFrame, codec: str) -> float:
     return float(speaker_changes(df, codec).mean())
 
 
+def _pair_versions(df: pd.DataFrame, codec: str) -> pd.DataFrame:
+    """One row per clip_id: speaker_id, flagged on original, flagged on `codec`.
+
+    `df` should be one group from one dataset and model, already flagged. Raises
+    an error if the two versions don't contain the same clips, if a clip appears
+    twice in one version, or if a clip's speaker differs between versions.
+    """
+    if codec == "original":
+        raise ValueError("codec must be a compressed version, not 'original'.")
+    if "flagged" not in df.columns:
+        raise ValueError("df has no 'flagged' column; call flag_clips first.")
+    _check_single(df, ["model", "dataset"])
+
+    parts = {}
+    for version in ("original", codec):
+        part = df[df["codec"] == version]
+        if part.empty:
+            raise ValueError(f"Group has no {version!r} rows.")
+        if part["clip_id"].duplicated().any():
+            raise ValueError(f"Some clips appear more than once in the {version!r} rows.")
+        parts[version] = part.set_index("clip_id")[["speaker_id", "flagged"]]
+
+    orig, comp = parts["original"], parts[codec]
+    if set(orig.index) != set(comp.index):
+        raise ValueError(f"The original and {codec} versions don't contain the same clips.")
+    comp = comp.loc[orig.index]
+    if not (orig["speaker_id"] == comp["speaker_id"]).all():
+        raise ValueError(f"Some clips have a different speaker_id in the original and {codec} rows.")
+    return pd.DataFrame({
+        "speaker_id": orig["speaker_id"],
+        "original": orig["flagged"].astype(bool),
+        "compressed": comp["flagged"].astype(bool),
+    })
+
+
+def speaker_flip_rates(df: pd.DataFrame, codec: str) -> pd.Series:
+    """Per speaker: share of their originally accepted clips that `codec` flags. Used by RQ3.
+
+    `df` should be one group from one dataset and model, already flagged, with
+    the original and `codec` rows. Only speakers with at least one accepted clip
+    (not flagged on original audio) get a value; the others are left out, not
+    counted as 0. One value per speaker_id, sorted.
+    """
+    pairs = _pair_versions(df, codec)
+    accepted = pairs[~pairs["original"]]
+    return accepted.groupby("speaker_id")["compressed"].mean().astype(float).sort_index()
+
+
 def calibrate_threshold(scores, speaker_ids, target_fpr: float) -> float:
     """The smallest observed score t whose speaker-weighted FPR (score >= t) is at most target_fpr.
 
